@@ -178,7 +178,7 @@ function ChangePassword({ user }: { user: UserDto }) {
     <form className={s.form} onSubmit={save} noValidate>
       <div className={s.sectionHead}>
         <SectionMark num="02">Change password</SectionMark>
-        <span className={s.sectionNote}>re-seals your private key, never uploads it</span>
+        <span className={s.sectionNote}>your private key never leaves this browser</span>
       </div>
       <TextField
         label="Current password"
@@ -197,7 +197,7 @@ function ChangePassword({ user }: { user: UserDto }) {
           error={errors.next}
           valid={strength.acceptable && !errors.next}
           onChange={(e) => setNext(e.target.value)}
-          hint="Argon2id · m=64 MiB, t=3, p=4"
+          hint="At least 12 characters. A few unrelated words work well."
         />
         <TextField
           label="Confirm new password"

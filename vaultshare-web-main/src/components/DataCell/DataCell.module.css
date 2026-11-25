@@ -23,7 +23,7 @@
 .value {
   margin: 5px 0 0;
   font: var(--type-data);
-  font-size: 0.72rem;
+  font-size: 0.78125rem;
   letter-spacing: var(--ls-data);
   color: var(--text);
   overflow-wrap: anywhere;

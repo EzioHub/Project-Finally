@@ -44,7 +44,7 @@
 
 .center span {
   font: var(--type-data-sm);
-  font-size: 0.58rem;
+  font-size: 0.75rem;
   color: var(--faint);
 }
 
@@ -75,7 +75,7 @@
   gap: 8px;
   min-width: 0;
   font: var(--type-body-sm);
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   color: var(--text);
   overflow: hidden;
   text-overflow: ellipsis;
@@ -91,7 +91,7 @@
 
 .meta {
   font: var(--type-micro);
-  font-size: 0.78rem;
+  font-size: 0.84375rem;
   font-variant-numeric: tabular-nums;
   color: var(--muted);
   white-space: nowrap;

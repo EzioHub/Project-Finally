@@ -6,7 +6,7 @@
   border: 1px solid;
   border-radius: 5px;
   font: var(--type-label);
-  font-size: 0.65rem;
+  font-size: 0.75rem;
   letter-spacing: 0.05em;
   text-transform: uppercase;
   white-space: nowrap;
@@ -38,6 +38,6 @@
 
 .solid {
   background: var(--cta-bg);
-  border-color: var(--cta-bg);
+  border-color: transparent;
   color: var(--cta-text);
 }

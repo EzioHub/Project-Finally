@@ -36,7 +36,7 @@
 .action {
   margin-top: 4px;
   font: var(--type-data-sm);
-  font-size: 0.6875rem;
+  font-size: 0.78125rem;
   color: var(--warn);
   text-decoration: underline;
   text-underline-offset: 3px;

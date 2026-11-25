@@ -23,14 +23,13 @@ export function PublicLayout() {
         <div className={styles.inner}>
           <Logo />
           <nav aria-label="Sections" className={styles.nav}>
-            {NAV.map((n, i) => (
+            {NAV.map((n) => (
               <a
                 key={n.id}
                 href={`#${n.id}`}
                 aria-current={current === n.id ? 'location' : undefined}
                 className={cx(styles.navLink, current === n.id && styles.navOn)}
               >
-                <span className={styles.navNum}>{String(i + 1).padStart(2, '0')}</span>
                 {n.label}
               </a>
             ))}

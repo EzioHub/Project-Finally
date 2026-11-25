@@ -74,7 +74,7 @@ export default function TrashPage() {
     <>
       <PageHead
         title="Trash"
-        meta={`${items.length} item${items.length === 1 ? '' : 's'}  ·  ${retention}-day retention  ·  keys are shredded before the ciphertext is`}
+        meta={`${items.length} item${items.length === 1 ? '' : 's'}  ·  ${retention}-day retention`}
         actions={
           <>
             <Button
@@ -103,8 +103,7 @@ export default function TrashPage() {
 
       {items.length > 0 && (
         <Callout tone="warn" className={styles.callout}>
-          Emptying the trash destroys the wrapped data keys first. After that the stored bytes are
-          unrecoverable by anyone, including us — there is no support ticket that undoes it.
+          Emptying the trash deletes these files for good. Nobody can bring them back, not even us.
         </Callout>
       )}
 

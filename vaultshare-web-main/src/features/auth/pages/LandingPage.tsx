@@ -61,21 +61,21 @@ const ZONES: {
 const MOMENTS = [
   {
     title: 'Key ceremony',
-    zone: 'C1 · Browser RAM',
+    zone: 'In your browser',
     text: 'On sign-up your browser generates an RSA-4096 pair. The private half is wrapped with a key derived from your password through Argon2id and only then stored. Twelve recovery words are shown once.',
-    facts: ['RSA-4096-OAEP', 'Argon2id m=64 MiB', '12-word BIP-39 kit'],
+    facts: ['RSA-4096-OAEP', 'Password-derived key', '12-word BIP-39 kit'],
   },
   {
     title: 'Upload',
-    zone: 'C1 → C2 Chunks',
+    zone: 'Browser → server',
     text: 'Each file gets a fresh AES-256-GCM data key and is encrypted in 4 MiB chunks before the first byte is sent. The data key is wrapped to your public key. File names are metadata, so they are encrypted too.',
-    facts: ['AES-256-GCM + AAD', '4 MiB streaming chunks', 'Encrypted filenames'],
+    facts: ['AES-256-GCM', '4 MiB streaming chunks', 'Encrypted filenames'],
   },
   {
     title: 'Share',
-    zone: 'C2 Wrap · C4 Audit',
+    zone: 'Sharing & audit',
     text: 'Granting access re-wraps that one data key to the recipient’s public key. Revoking deletes their copy. The plaintext key never exists outside a browser, so there is nothing for us to hand over.',
-    facts: ['Per-recipient wrap', 'RBAC + expiry + #fragment', 'SHA-256 hash-chained audit'],
+    facts: ['Per-recipient wrap', 'Roles, expiry & secure links', 'SHA-256 hash-chained audit'],
   },
 ]
 
@@ -151,12 +151,10 @@ export default function LandingPage() {
                 <span className={styles.ribbonDot} aria-hidden />
                 LIVE WEBCRYPTO
               </span>
-              <span className={styles.ribbonEndpoint}>POST /api/v1/uploads/…/commit</span>
               <span className={styles.ribbonTime}>{s ? `SEALED · ${fmtMs(s.ms)}` : 'SEALING…'}</span>
             </div>
             <div className={styles.ribbonMeta}>
               <span>{s ? `${s.ct.length} B ciphertext` : '…'}</span>
-              <span>iv {s ? `${hex(s.iv).slice(0, 12)}…` : '…'}</span>
               <span className={styles.ribbonKey}>key: absent</span>
               <span className={styles.ribbonCta}>Inspect live lab ↓</span>
             </div>
@@ -181,7 +179,6 @@ export default function LandingPage() {
           {ZONES.map((z) => (
             <li key={z.code} className={cx(styles.zoneCard, styles[`zone_${z.trust}`])}>
               <div className={styles.zoneHead}>
-                <span className={styles.zoneCode}>{z.code}</span>
                 <span className={styles.zonePill}>{z.trustLabel}</span>
               </div>
               <div className={styles.zoneTitleRow}>
@@ -189,7 +186,6 @@ export default function LandingPage() {
                 <h3>{z.title}</h3>
               </div>
               <p className={styles.zoneDetail}>{z.detail}</p>
-              <span className={styles.zoneSpec}>{z.spec}</span>
             </li>
           ))}
         </ol>
@@ -209,7 +205,7 @@ export default function LandingPage() {
         <div className={styles.membraneGrid} data-reveal data-reveal-delay="100">
           <div className={styles.paper}>
             <div className={styles.panelHead}>
-              <span className={styles.panelLabel}>C1 · in your browser</span>
+              <span className={styles.panelLabel}>In your browser</span>
               <Tag tone="accent">Decrypted locally</Tag>
             </div>
             <p className={styles.panelTitle}>contract-northgate-2026.pdf</p>
@@ -234,10 +230,10 @@ export default function LandingPage() {
 
           <div className={styles.ink}>
             <div className={styles.panelHead}>
-              <span className={styles.panelLabel}>C2 · on our disks</span>
+              <span className={styles.panelLabel}>On our servers</span>
               <span className={styles.darkTag}>INDISTINGUISHABLE FROM RANDOM</span>
             </div>
-            <p className={styles.panelTitle}>obj_8Kq2f1a7c3</p>
+            <p className={styles.panelTitle}>What the server stores</p>
             <HexGrid bytes={s?.ct ?? null} rows={7} cols={6} flipped={live.flipped} />
             <dl className={styles.inkMeta}>
               <dt>iv</dt>
@@ -307,7 +303,6 @@ export default function LandingPage() {
               data-reveal-delay={String(i * 80)}
             >
               <div className={styles.momentTop}>
-                <span className={styles.momentNum}>{String(i + 1).padStart(2, '0')}</span>
                 <span className={styles.momentWhere}>{m.zone}</span>
               </div>
               <h3>{m.title}</h3>
@@ -387,7 +382,7 @@ function Membrane({ sealed }: { sealed: Sealed | null }) {
     <div className={styles.membrane}>
       <span className={styles.membraneLine} aria-hidden />
       {sealed && <span key={sealed.n} className={styles.packet} aria-hidden />}
-      <p className={styles.membraneTitle}>TLS → /api/v1</p>
+      <p className={styles.membraneTitle}>Sent to server</p>
       <ul className={styles.crossing} aria-label="What crosses to the server">
         <li className={styles.yes}>ciphertext</li>
         <li className={styles.yes}>iv</li>

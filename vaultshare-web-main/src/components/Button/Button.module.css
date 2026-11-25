@@ -9,7 +9,7 @@
   border: 1px solid transparent;
   border-radius: var(--radius-control);
   font: var(--type-body-sm);
-  font-size: 0.84375rem;
+  font-size: 0.875rem;
   font-weight: 600;
   letter-spacing: 0.005em;
   white-space: nowrap;
@@ -34,7 +34,7 @@
 .sm {
   height: 34px;
   padding: 0 13px;
-  font-size: 0.8rem;
+  font-size: 0.84375rem;
 }
 
 .lg {
@@ -61,11 +61,12 @@
   background: var(--cta-bg);
   border-color: transparent;
   color: var(--cta-text);
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
+  box-shadow: var(--brand-glow);
 }
 
 .primary:hover:not(:disabled) {
   background: var(--cta-hover);
+  box-shadow: 0 10px 28px -10px rgba(99, 102, 241, 0.8);
 }
 
 .soft {
@@ -104,10 +105,10 @@
 
 .button:disabled:not([aria-busy]) {
   background: var(--raised);
-  border-color: var(--rule-soft);
+  border-color: var(--rule);
   border-style: solid;
-  color: var(--faint);
-  opacity: 0.65;
+  color: var(--muted);
+  opacity: 0.8;
   box-shadow: none;
   filter: none;
 }

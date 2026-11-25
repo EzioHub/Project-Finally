@@ -38,7 +38,7 @@ export default function SharedWithMePage() {
         title="Shared with me"
         meta={
           incoming.data
-            ? `${list.length} file${list.length === 1 ? '' : 's'}  ·  each data key wrapped to your public key  ·  ${soon} expiring within 7 days`
+            ? `${list.length} file${list.length === 1 ? '' : 's'}  ·  ${soon} expiring within 7 days`
             : ' '
         }
       />
@@ -127,8 +127,7 @@ export default function SharedWithMePage() {
 
       {list.length > 0 && (
         <p className={styles.note}>
-          You hold a wrapped copy of each data key. If the owner revokes your access, that copy is
-          deleted — the ciphertext stays where it is.
+          If the owner removes your access, these files disappear from this list.
         </p>
       )}
 

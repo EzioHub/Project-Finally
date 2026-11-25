@@ -30,14 +30,14 @@
 .pill {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  padding: 4px 10px;
-  border: 1px solid var(--rule);
+  gap: 8px;
+  padding: 6px 14px;
+  border: 1px solid var(--brand-line);
   border-radius: var(--radius-pill);
-  background: var(--surface);
+  background: var(--brand-soft);
   font: var(--type-label);
-  font-size: 0.625rem;
-  letter-spacing: 0.08em;
+  font-size: 0.875rem;
+  letter-spacing: 0;
   color: var(--text);
 }
 
@@ -50,7 +50,7 @@
 
 .spec {
   font: var(--type-data-sm);
-  font-size: 0.6875rem;
+  font-size: 0.78125rem;
   color: var(--faint);
 }
 
@@ -94,11 +94,15 @@
 
 .idx {
   flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   width: 24px;
-  font: var(--type-data-sm);
-  font-weight: 600;
-  color: var(--faint);
-  padding-top: 2px;
+  height: 24px;
+  margin-top: 1px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent);
 }
 
 .pointBody {

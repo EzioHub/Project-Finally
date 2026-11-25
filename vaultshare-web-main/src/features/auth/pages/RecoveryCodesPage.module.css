@@ -21,7 +21,7 @@
 
 .codes code {
   font: var(--type-data);
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   letter-spacing: 1px;
   color: var(--text);
 }

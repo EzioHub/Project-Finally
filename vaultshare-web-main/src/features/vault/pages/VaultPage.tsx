@@ -108,7 +108,7 @@ export default function VaultPage() {
           <h1 className={styles.title}>{v ? v.name : <Skeleton width={240} height={28} />}</h1>
           <p className={styles.meta}>
             {v
-              ? `${v.fileCount} files  ·  AES-256-GCM  ·  ${v.memberCount} members  ·  created ${formatDate(v.createdAt)}` +
+              ? `${v.fileCount} files  ·  ${v.memberCount} members  ·  created ${formatDate(v.createdAt)}` +
                 (picked.length ? `  ·  ${picked.length} selected` : '')
               : ' '}
           </p>
@@ -274,7 +274,7 @@ export default function VaultPage() {
             <span>
               1–{items.length} of {files.data?.total ?? items.length}
             </span>
-            <span>Every row is ciphertext at rest. File names are encrypted metadata.</span>
+            <span>All files and names are end-to-end encrypted.</span>
           </footer>
         </>
       )}

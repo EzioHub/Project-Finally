@@ -1,4 +1,5 @@
-import { Link } from 'react-router-dom'
+import type { MouseEvent } from 'react'
+import { Link, useLocation } from 'react-router-dom'
 import styles from './Logo.module.css'
 
 type Props = {
@@ -7,8 +8,25 @@ type Props = {
 }
 
 export function Logo({ to = '/', size = 'md' }: Props) {
+  const { pathname } = useLocation()
+
+  // already on the target page (e.g. the landing page): glide back to the top
+  const onClick = (e: MouseEvent<HTMLAnchorElement>) => {
+    if (pathname === to) {
+      e.preventDefault()
+      window.scrollTo({ top: 0, behavior: 'smooth' })
+      if (window.location.hash) window.history.replaceState(null, '', to)
+    }
+  }
+
   return (
-    <Link to={to} className={styles.logo} data-size={size} aria-label="VaultShare home">
+    <Link
+      to={to}
+      onClick={onClick}
+      className={styles.logo}
+      data-size={size}
+      aria-label="VaultShare home"
+    >
       <svg viewBox="0 0 32 32" className={styles.mark} aria-hidden>
         {/* Sculpted architectural shield container */}
         <path

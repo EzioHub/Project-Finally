@@ -51,7 +51,7 @@
   left: 12px;
   width: 2.5px;
   height: 38px;
-  background: var(--text);
+  background: var(--brand-gradient);
   border-radius: 2px;
   opacity: 0;
   pointer-events: none;
@@ -69,7 +69,7 @@
   padding: 0 14px;
   border-radius: var(--radius-control);
   font: var(--type-body-sm);
-  font-size: 0.85rem;
+  font-size: 0.9375rem;
   color: var(--muted);
   transition:
     color var(--dur-small) var(--ease),
@@ -93,13 +93,13 @@
 }
 
 .active {
-  background: var(--raised);
+  background: var(--brand-soft);
   color: var(--text);
   font-weight: 600;
 }
 
 .active svg {
-  color: var(--text);
+  color: var(--brand);
 }
 
 .section {
@@ -154,7 +154,7 @@
   padding: 0 12px;
   border-radius: var(--radius-control);
   font: var(--type-body-sm);
-  font-size: 0.8125rem;
+  font-size: 0.90625rem;
   color: var(--muted);
   transition:
     background-color var(--dur-small) var(--ease),
@@ -176,15 +176,15 @@
 }
 
 .vaultActive {
-  background: var(--raised);
+  background: var(--brand-soft);
   color: var(--text);
   font-weight: 600;
-  box-shadow: inset 2px 0 0 var(--text);
+  box-shadow: inset 3px 0 0 var(--brand);
 }
 
 .vaultActive .dot {
-  background: var(--text);
-  border-color: var(--text);
+  background: var(--brand);
+  border-color: var(--brand);
 }
 
 .vaultName {
@@ -197,10 +197,10 @@
 
 .count {
   padding: 1px 6px;
-  border-radius: 3px;
-  background: var(--code-bg);
+  border-radius: var(--radius-pill);
+  background: var(--raised);
   font: var(--type-data-sm);
-  font-size: 0.625rem;
+  font-size: 0.84375rem;
   color: var(--faint);
 }
 

@@ -21,7 +21,7 @@
   min-width: 0;
   overflow: hidden;
   font: var(--type-body-sm);
-  font-size: 0.825rem;
+  font-size: 0.875rem;
 }
 
 .crumb {
@@ -105,7 +105,7 @@ a.crumb:hover {
   background: var(--cta-bg);
   color: var(--cta-text);
   font: var(--type-data-sm);
-  font-size: 0.59375rem;
+  font-size: 0.75rem;
   font-weight: 700;
   line-height: 16px;
   text-align: center;

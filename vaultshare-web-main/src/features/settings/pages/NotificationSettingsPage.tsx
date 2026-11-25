@@ -35,7 +35,7 @@ export default function NotificationSettingsPage() {
     <SettingsLayout
       title="Notification settings"
       crumb="Notifications"
-      meta="security alerts cannot be switched off  ·  no notification ever carries key material or a file name"
+      meta="Security alerts are always on"
     >
       {settings.isPending && <SkeletonRows rows={6} />}
       {GROUPS.map((g, i) => {

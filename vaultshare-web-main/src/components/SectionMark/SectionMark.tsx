@@ -2,16 +2,16 @@ import { cx } from '@/utils/cx'
 import styles from './SectionMark.module.css'
 
 type Props = {
+  /** kept for compatibility; section numbers are no longer shown */
   num?: string
   children: string
   className?: string
 }
 
-// "01 —— TWO-FACTOR METHODS"
-export function SectionMark({ num, children, className }: Props) {
+// section title with a small brand bar, e.g. "▌ Two-factor methods"
+export function SectionMark({ children, className }: Props) {
   return (
     <p className={cx(styles.mark, className)}>
-      {num && <span className={styles.num}>{num}</span>}
       <span className={styles.rule} aria-hidden />
       <span>{children}</span>
     </p>

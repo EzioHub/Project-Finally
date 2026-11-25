@@ -434,7 +434,7 @@ export default function AdminPage() {
           <div className={styles.sectionTitleStack}>
             <SectionMark num="05">Organisation vaults</SectionMark>
             <p className={styles.sectionDesc}>
-              Zero-knowledge metadata view — file contents and encrypted filenames stay sealed client-side.
+              File contents and names stay encrypted. You see sizes and counts only.
             </p>
           </div>
         </div>

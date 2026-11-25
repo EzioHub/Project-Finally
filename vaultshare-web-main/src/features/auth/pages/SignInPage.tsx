@@ -92,7 +92,6 @@ export default function SignInPage() {
               text: 'There is no admin path to plaintext. An insider sees what an attacker sees.',
             },
           ]}
-          footer="Cryptographic design: report section 3.10 · threat model: section 3.9"
         />
       }
     >

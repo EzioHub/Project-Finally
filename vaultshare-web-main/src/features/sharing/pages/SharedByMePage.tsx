@@ -86,7 +86,7 @@ export default function SharedByMePage() {
         meta={
           loading
             ? ' '
-            : `${rows.length} file${rows.length === 1 ? '' : 's'}  ·  ${copies} wrapped key ${copies === 1 ? 'copy' : 'copies'} outstanding  ·  ${activeLinks.length} live link${activeLinks.length === 1 ? '' : 's'}  ·  revoking deletes the copy, not the file`
+            : `${rows.length} file${rows.length === 1 ? '' : 's'}  ·  ${copies} active ${copies === 1 ? 'share' : 'shares'}  ·  ${activeLinks.length} live link${activeLinks.length === 1 ? '' : 's'}`
         }
         actions={
           <Button

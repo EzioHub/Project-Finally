@@ -65,7 +65,7 @@ export default function TeamPage() {
         title="Team"
         meta={
           team.data
-            ? `${list.length} people  ·  ${pending} pending key exchange  ·  ${suspended} suspended  ·  ${isAdmin ? 'you see everyone (admin)' : 'people you share a vault with'}`
+            ? `${list.length} people  ·  ${pending} pending  ·  ${suspended} suspended  ·  ${isAdmin ? 'you see everyone (admin)' : 'people you share a vault with'}`
             : ' '
         }
         actions={
@@ -167,9 +167,8 @@ export default function TeamPage() {
       )}
 
       <p className={styles.note}>
-        Suspending someone revokes their sessions at once. Their wrapped key copies stay until they
-        are removed from a vault — removal is a cryptographic event (keys deleted, optionally
-        rotated), not a flag in a table.
+        Suspending someone signs them out everywhere at once. Remove them from a vault to take
+        their access away for good.
       </p>
 
       {inviting && (

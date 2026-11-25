@@ -105,7 +105,7 @@ export default function MembersPage() {
         title="Members & roles"
         meta={
           vault.data
-            ? `${vault.data.name}  ·  ${list.length} member${list.length === 1 ? '' : 's'}  ·  roles are enforced by who holds keys, not by UI state`
+            ? `${vault.data.name}  ·  ${list.length} member${list.length === 1 ? '' : 's'}`
             : ' '
         }
         actions={
@@ -186,7 +186,7 @@ export default function MembersPage() {
 
       <div className={styles.matrixHead}>
         <SectionMark num="02">What each role can do</SectionMark>
-        <span>a role is a set of wrapped keys plus what the server allows</span>
+        <span>what members can do in this vault</span>
       </div>
       {/* scrolls sideways on a phone, so it has to take focus for keyboard users */}
       <div

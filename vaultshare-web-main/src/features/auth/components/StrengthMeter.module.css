@@ -75,7 +75,7 @@
   display: flex;
   justify-content: space-between;
   font: var(--type-data-sm);
-  font-size: 0.5625rem;
+  font-size: 0.75rem;
   font-variant-numeric: tabular-nums;
   color: var(--faint);
 }

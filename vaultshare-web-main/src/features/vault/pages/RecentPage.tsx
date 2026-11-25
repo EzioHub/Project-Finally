@@ -68,7 +68,7 @@ export default function RecentPage() {
     <>
       <PageHead
         title="Recent"
-        meta={`last ${DAYS} days  ·  your own uploads and downloads, recorded by the server when it hands out storage links`}
+        meta={`last ${DAYS} days  ·  your own uploads and downloads`}
         actions={
           <Button
             variant="ghost"

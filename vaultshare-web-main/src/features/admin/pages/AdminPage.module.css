@@ -144,7 +144,7 @@
   background: var(--surface);
   color: var(--muted);
   font: var(--type-body-sm);
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   font-weight: 500;
   font-variant-numeric: tabular-nums;
   padding: 6px 13px;
@@ -298,14 +298,14 @@
 
 .cellNum {
   font: var(--type-body-sm);
-  font-size: 0.84375rem;
+  font-size: 0.875rem;
   font-variant-numeric: tabular-nums;
   color: var(--muted);
 }
 
 .cellNumStrong {
   font: var(--type-body-sm);
-  font-size: 0.84375rem;
+  font-size: 0.875rem;
   font-weight: 500;
   font-variant-numeric: tabular-nums;
   color: var(--text);
@@ -372,7 +372,7 @@
 .boundary dd {
   margin: 0;
   font: var(--type-body-sm);
-  font-size: 0.84375rem;
+  font-size: 0.875rem;
   color: var(--muted);
 }
 

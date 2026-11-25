@@ -325,7 +325,7 @@ export default function ResetPasswordPage() {
         autoFocus
         value={password}
         onChange={(e) => setPassword(e.target.value)}
-        hint="Argon2id · m=64 MiB · t=3 · p=4, derived in this tab"
+        hint="At least 12 characters. A few unrelated words work well."
       />
       <TextField
         label="Confirm new password"

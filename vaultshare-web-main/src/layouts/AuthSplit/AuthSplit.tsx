@@ -23,7 +23,7 @@ export function AuthSplit({ children, aside, step }: Props) {
         <section className={styles.formCol}>
           {children}
           <p className={styles.compactTrust}>
-            AES-256-GCM · RSA-OAEP-4096 · Argon2id 64 MiB · zero key escrow
+            End-to-end encrypted in your browser
           </p>
         </section>
         {aside && <aside className={styles.asideCol}>{aside}</aside>}

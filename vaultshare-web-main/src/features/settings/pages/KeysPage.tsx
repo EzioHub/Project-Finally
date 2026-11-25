@@ -81,8 +81,7 @@ export default function KeysPage() {
                 )}
               </code>
               <p className={s.note}>
-                sealed with a key from your password · Argon2id m=64 MiB, t=3, p=4 · the server
-                stores this blob and cannot open it
+                locked with your password, the server stores it but cannot open it
               </p>
             </div>
           </div>

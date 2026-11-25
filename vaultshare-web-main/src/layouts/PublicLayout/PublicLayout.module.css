@@ -34,7 +34,7 @@
   display: flex;
   gap: 28px;
   font: var(--type-body-sm);
-  font-weight: 500;
+  font-weight: 600;
   color: var(--muted);
 }
 
@@ -47,13 +47,6 @@
   transition: color var(--dur-small) var(--ease);
 }
 
-.navNum {
-  font: var(--type-data-sm);
-  font-size: 0.65rem;
-  color: var(--faint);
-  transition: color var(--dur-small) var(--ease);
-}
-
 .navLink::after {
   content: '';
   position: absolute;
@@ -62,7 +55,7 @@
   bottom: -1px;
   height: 2px;
   border-radius: 1px;
-  background: var(--accent);
+  background: var(--brand-gradient);
   transform: scaleX(0);
   transform-origin: left center;
   transition: transform var(--dur-panel) var(--ease-machined);
@@ -74,10 +67,6 @@
 
 .navOn {
   color: var(--text);
-}
-
-.navOn .navNum {
-  color: var(--accent);
 }
 
 .navOn::after {
@@ -121,7 +110,7 @@
   .actions a {
     height: 32px;
     padding: 0 10px;
-    font-size: 0.74rem;
+    font-size: 0.78125rem;
   }
 
   .foot .inner {

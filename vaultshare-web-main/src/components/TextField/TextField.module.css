@@ -7,7 +7,7 @@
 
 .label {
   font: var(--type-body-sm);
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   font-weight: 500;
   color: var(--text);
 }
@@ -68,7 +68,7 @@
 
 .mono {
   font: var(--type-data);
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   letter-spacing: 0.03em;
 }
 

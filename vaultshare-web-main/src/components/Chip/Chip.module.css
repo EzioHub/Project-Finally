@@ -8,7 +8,7 @@
   border: 1px solid var(--rule);
   border-radius: var(--radius-control);
   font: var(--type-body-sm);
-  font-size: 0.78125rem;
+  font-size: 0.84375rem;
   font-weight: 500;
   color: var(--muted);
   transition:

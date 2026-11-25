@@ -12,7 +12,7 @@
   display: flex;
   min-width: 0;
   font: var(--type-data-sm);
-  font-size: 0.75rem;
+  font-size: 0.84375rem;
   line-height: 2.7rem;
   white-space: nowrap;
 }

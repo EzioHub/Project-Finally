@@ -229,8 +229,7 @@ export default function SearchPage() {
           )}
 
           <p className={styles.note}>
-            Search runs on names and notes decrypted in this tab. The server can't answer "who has a
-            file called {query.trim() || '…'}?" — it never sees the words.
+            Search happens privately in your browser. The server never sees what you type.
           </p>
         </>
       )}

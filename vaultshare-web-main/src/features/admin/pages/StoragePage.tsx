@@ -56,8 +56,7 @@ export default function StoragePage() {
             />
             <p className={s.note}>
               {formatBytes(u.trashBytes)} of it is in the trash · encryption adds{' '}
-              {formatNumber(u.overheadBytes)} bytes of IVs and tags. Stored ciphertext already includes
-              each 16-byte tag; the 12-byte IV is metadata and is not charged again.
+              {formatNumber(u.overheadBytes)} bytes.
             </p>
           </section>
 
@@ -113,7 +112,7 @@ export default function StoragePage() {
               <div className={s.rowText}>
                 <p className={s.rowTitle}>Keep trashed files for</p>
                 <p className={s.rowSub}>
-                  after that the nightly job destroys the keys, then the bytes
+                  after that they are deleted for good
                   {me?.systemRole === 'admin' ? '' : ' · only an administrator can change this'}
                 </p>
               </div>

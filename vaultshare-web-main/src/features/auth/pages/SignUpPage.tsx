@@ -95,14 +95,13 @@ export default function SignUpPage() {
             },
             {
               title: 'Argon2id password derivation',
-              text: 'm=64 MiB, t=3, p=4. Tuned so a stolen database is not a shortcut.',
+              text: 'Your password is stretched so a stolen database is not a shortcut.',
             },
             {
               title: 'Zero-knowledge by construction',
               text: 'Support staff see the same ciphertext an attacker would.',
             },
           ]}
-          footer="HTI graduation project · cryptography described in chapter 3 of the report"
         />
       }
     >
@@ -153,7 +152,7 @@ export default function SignUpPage() {
           error={errors.password}
           hint={
             password
-              ? `Argon2id · m=64 MiB, t=3, p=4 · strength: ${strength.label}${strength.bits ? ` (${strength.bits} bits)` : ''}`
+              ? `Strength: ${strength.label}${strength.bits ? ` (${strength.bits} bits)` : ''}`
               : 'At least 12 characters. A few unrelated words work well.'
           }
         />

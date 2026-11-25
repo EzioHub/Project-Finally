@@ -1,20 +1,19 @@
+/* section title — no decorative numbers, readable sentence case */
 .mark {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  font: var(--type-label);
-  letter-spacing: var(--ls-label);
-  text-transform: uppercase;
-  color: var(--faint);
-}
-
-.num {
-  color: var(--brass);
-  font-weight: 600;
+  font: var(--type-h3);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  letter-spacing: var(--ls-h3);
+  color: var(--text);
 }
 
 .rule {
-  width: 24px;
-  height: 1px;
-  background: linear-gradient(90deg, var(--brass), var(--rule));
+  flex: none;
+  width: 4px;
+  height: 18px;
+  border-radius: var(--radius-pill);
+  background: var(--brand-gradient);
 }

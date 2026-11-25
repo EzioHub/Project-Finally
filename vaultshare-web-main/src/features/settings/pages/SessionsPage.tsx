@@ -58,7 +58,7 @@ export default function SessionsPage() {
     <SettingsLayout
       title="Sessions and devices"
       crumb="Sessions"
-      meta={`${list.length} active session${list.length === 1 ? '' : 's'}  ·  access tokens live 10 minutes  ·  the refresh token rotates on every use`}
+      meta={`${list.length} active session${list.length === 1 ? '' : 's'}`}
       actions={
         <Button
           variant="danger"
@@ -74,7 +74,7 @@ export default function SessionsPage() {
         <div className={s.sectionHead}>
           <SectionMark num="01">Active sessions</SectionMark>
           <span className={s.sectionNote}>
-            revoking kills the refresh token family, not just a cookie
+            revoking signs that device out right away
           </span>
         </div>
         {sessions.isPending && <SkeletonRows rows={3} />}
@@ -130,13 +130,13 @@ export default function SessionsPage() {
           <div className={s.card}>
             <span className={s.cardLabel}>Access token</span>
             <span className={s.cardValue}>10 minutes</span>
-            <span className={s.cardSub}>kept in memory only · never stores key material</span>
+            <span className={s.cardSub}>kept in memory only</span>
           </div>
           <div className={s.card}>
             <span className={s.cardLabel}>Refresh token</span>
             <span className={s.cardValue}>14 days</span>
             <span className={s.cardSub}>
-              rotates on use · a reused one revokes the whole family
+              renewed automatically while you work
             </span>
           </div>
           <div className={s.card}>

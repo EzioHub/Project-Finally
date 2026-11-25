@@ -249,7 +249,7 @@ export default function KeyCeremonyPage() {
 
       {wrapKey ? (
         <Callout tone="ok" icon="check">
-          Wrapping key ready — derived from your password at sign-up (Argon2id, m=64 MiB, t=3, p=4).
+          Wrapping key ready — derived from your password at sign-up.
         </Callout>
       ) : (
         <form className={styles.password} onSubmit={confirmPassword}>
@@ -260,7 +260,7 @@ export default function KeyCeremonyPage() {
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             error={pwError ?? undefined}
-            hint="Derives your wrapping key with Argon2id (m=64 MiB, t=3, p=4)."
+            hint="The same password you chose when you signed up."
           />
           <Button type="submit" variant="soft" loading={checking} disabled={!password}>
             Derive key

@@ -86,7 +86,7 @@ export default function NotificationsPage() {
     <>
       <PageHead
         title="Notifications"
-        meta={`${unread} unread  ·  security events are never batched  ·  file names are filled in by this tab`}
+        meta={`${unread} unread`}
         actions={
           <>
             <Button variant="ghost" disabled={!unread} onClick={readAll}>

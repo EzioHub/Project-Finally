@@ -37,7 +37,7 @@
 
 .text {
   font: var(--type-data);
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   line-height: 1.7;
   white-space: pre-wrap;
   word-break: break-word;
@@ -47,7 +47,7 @@
   width: 100%;
   border-collapse: collapse;
   font: var(--type-data-sm);
-  font-size: 0.75rem;
+  font-size: 0.84375rem;
 }
 
 .csv th,

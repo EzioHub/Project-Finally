@@ -59,7 +59,7 @@ export default function VersionHistoryPage() {
         title={name}
         meta={
           list.length
-            ? `${list.length} version${list.length === 1 ? '' : 's'}  ·  every version separately encrypted  ·  digests over ciphertext`
+            ? `${list.length} version${list.length === 1 ? '' : 's'}  ·  each one encrypted separately`
             : ' '
         }
         actions={
@@ -263,16 +263,13 @@ function ChangeSummary({
         {!text && (
           <Stat
             value={`${before.chunkCount} → ${after.chunkCount}`}
-            label="chunks · fresh data key per version"
+            label="chunks"
           />
         )}
       </div>
       {(a.isError || b.isError) && (
         <p className={styles.summaryErr}>One of the versions failed verification, so no summary.</p>
       )}
-      <p className={styles.summaryFoot}>
-        The server only ever compared ciphertext digests. It has no idea what changed.
-      </p>
     </section>
   )
 }
