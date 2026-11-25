@@ -91,7 +91,51 @@ flowchart LR
 
 ---
 
-## Quick Start
+## Run it on your machine (one command)
+
+You only need two free tools. Install them once, then open a **new** terminal:
+
+| Tool | Download |
+| :--- | :--- |
+| **.NET 10 SDK** | https://dotnet.microsoft.com/download/dotnet/10.0 |
+| **Node.js 20+ (LTS)** | https://nodejs.org |
+
+No Docker, SQL Server or email server is needed: the local run uses an embedded SQLite database and a local folder for encrypted file storage.
+
+```bash
+git clone https://github.com/EzioHub/Project-Finally.git
+cd Project-Finally
+```
+
+| Windows | macOS / Linux | What you get |
+| :--- | :--- | :--- |
+| double-click **`run.cmd`** | `./run.sh` | the full app (real backend) on **http://localhost:8080** |
+| `run.cmd -Mock` | `./run.sh --mock` | frontend only with demo data on **http://localhost:5173** (no backend) |
+| `run.cmd -Rebuild` | `./run.sh --rebuild` | force a fresh frontend build |
+| `run.cmd -Reset` | `./run.sh --reset` | wipe local accounts/files and start clean |
+
+The first start takes a minute or two (it installs packages and builds the frontend). After that it starts in seconds. Stop it with **Ctrl+C**.
+
+**First time in the full app:**
+
+1. Click **Create account**. The **first account becomes the admin**.
+2. The email verification code appears on the page in a dashed *test inbox* box. Click **Use code**.
+3. Write down the 12 recovery words and continue.
+4. Two-factor setup: scan the QR code with any authenticator app on your phone (Google Authenticator, Microsoft Authenticator, Aegis, 1Password…) and type the 6-digit code.
+
+Your local data (database, encrypted files, generated keys) lives in `vaultshare-backend/src/VaultShare.Api/App_Data/` and is never committed.
+
+**Demo mode** (`-Mock` / `--mock`) needs no account setup: sign in with `jack@northgate.io` / `northgate-vault-2026` and use the dashed *mock authenticator* box for the 2FA code. Data resets when you reload.
+
+**Troubleshooting**
+
+- *"running scripts is disabled"*: use `run.cmd` (it bypasses the PowerShell policy for this script only).
+- *Port already in use*: `run.cmd -Port 8090` / `PORT=8090 ./run.sh`.
+- *`dotnet` or `node` not found*: install them from the links above and open a new terminal.
+
+---
+
+## Manual setup (advanced)
 
 ### 1. Frontend (`vaultshare-web-main`)
 

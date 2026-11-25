@@ -17,6 +17,7 @@
 deploy/
 _backup_*/
 **/App_Data/
+vaultshare-backend/src/VaultShare.Api/wwwroot/
 
 # Local secrets, certificates, and environment overrides
 vaultshare-backend/secrets/
