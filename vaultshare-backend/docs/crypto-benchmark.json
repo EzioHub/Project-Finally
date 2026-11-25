@@ -1,0 +1,32 @@
+{
+  "measuredAt": "2026-10-26T15:51:07.963Z",
+  "machine": {
+    "platform": "win32",
+    "arch": "x64",
+    "cpu": "AMD Ryzen 5 5600G with Radeon Graphics         ",
+    "logicalCpus": 12,
+    "memoryGiB": 13.87
+  },
+  "browser": "156.0.8078.4",
+  "methodology": "Headless Chromium, real browser worker Argon2id (one warm-up plus five samples), sequential AES-GCM plus SHA-256 for synthetic 100 MB; no upload or backend included.",
+  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+  "kdf": {
+    "alg": "argon2id",
+    "m": 65536,
+    "t": 3,
+    "p": 4
+  },
+  "argon2Ms": [
+    179,
+    186.9,
+    185.4,
+    190.6,
+    181.3
+  ],
+  "argon2MedianMs": 185.4,
+  "argon2ReferenceTargetMs": 1500,
+  "plaintextBytes": 100000000,
+  "ciphertextBytes": 100000384,
+  "chunkCount": 24,
+  "encryptionMs": 222.1
+}

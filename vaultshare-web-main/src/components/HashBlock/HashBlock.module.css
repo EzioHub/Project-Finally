@@ -1,0 +1,44 @@
+.block {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 13px 16px;
+  background: var(--code-bg);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-control);
+}
+
+.label {
+  font: var(--type-label);
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.value {
+  font: var(--type-data);
+  letter-spacing: 0.06em;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.copy {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  padding: 2px 7px;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  background: var(--surface);
+  font: var(--type-data-sm);
+  color: var(--muted);
+  transition:
+    border-color var(--dur-small) var(--ease),
+    color var(--dur-small) var(--ease);
+}
+
+.copy:hover {
+  border-color: var(--brass);
+  color: var(--brass);
+}

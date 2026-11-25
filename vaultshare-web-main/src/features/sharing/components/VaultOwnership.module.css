@@ -1,0 +1,33 @@
+.section {
+  margin-top: 28px;
+  padding: 18px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  border: 1px solid var(--rule-soft);
+  border-radius: var(--radius-card);
+}
+
+.section h2 {
+  font: var(--type-body-sm);
+  font-weight: 600;
+}
+
+.section p {
+  margin-top: 6px;
+  font: var(--type-body-sm);
+  color: var(--muted);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.form {
+  display: grid;
+  gap: 18px;
+}

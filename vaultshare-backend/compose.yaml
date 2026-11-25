@@ -1,0 +1,119 @@
+name: vaultshare
+x-api: &api
+  build: .
+  user: "${LOCAL_UID:-1000}:${LOCAL_GID:-1000}"
+  environment: &api-environment
+    ASPNETCORE_ENVIRONMENT: Production
+    TrustedProxies__0: ${PROXY_IPV4:-172.30.110.10}
+    ConnectionStrings__VaultShare: "Server=sql,1433;Database=VaultShare;User Id=vaultshare_app;Password=${APP_DB_PASSWORD};Encrypt=true;TrustServerCertificate=true"
+    Identity__SigningKeyPemPath: /secrets/auth.pem
+    Identity__PreloginSecret: ${PRELOGIN_SECRET}
+    Identity__InitialAdminEmail: ${INITIAL_ADMIN_EMAIL}
+    Identity__PublicOrigin: https://localhost:8443
+    Identity__AllowedOrigins__0: https://localhost:8443
+    PublicOrigin: https://localhost:8443
+    Policy__DefaultQuotaBytes: ${DEFAULT_QUOTA_BYTES:-10737418240}
+    Storage__Endpoint: http://minio:9000
+    Storage__PublicEndpoint: https://localhost:9443
+    Storage__AccessKey: ${STORAGE_ACCESS_KEY}
+    Storage__SecretKey: ${STORAGE_SECRET_KEY}
+    Smtp__Host: mailpit
+    Audit__SigningKeyPath: /secrets/audit.pem
+    Audit__AnchorDirectory: /anchors
+    DataProtection__Directory: /protection
+    DataProtection__CertificatePath: /secrets/protection.pfx
+    DataProtection__CertificatePassword: ${CERT_PASSWORD}
+  volumes:
+    - ./secrets:/secrets:ro
+    - ./anchors:/anchors
+    - ./secrets/data-protection:/protection
+  depends_on:
+    sql:
+      condition: service_healthy
+    storage-init:
+      condition: service_completed_successfully
+services:
+  sql:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_PID: Developer
+      MSSQL_SA_PASSWORD: ${SQL_PASSWORD}
+    ports: ["127.0.0.1:1433:1433"]
+    volumes: ["sql-data:/var/opt/mssql"]
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P \"$$MSSQL_SA_PASSWORD\" -C -Q 'SELECT 1' -b -o /dev/null"]
+      interval: 5s
+      timeout: 5s
+      retries: 40
+      start_period: 20s
+  minio:
+    image: vaultshare-minio:source-9e49d5e7
+    build:
+      context: ./docker/storage
+      target: minio
+    command: server /data --console-address :9001
+    environment:
+      MINIO_ROOT_USER: ${STORAGE_ACCESS_KEY}
+      MINIO_ROOT_PASSWORD: ${STORAGE_SECRET_KEY}
+      MINIO_API_CORS_ALLOW_ORIGIN: "https://localhost:8443,http://localhost:5173"
+    ports: ["127.0.0.1:9000:9000", "127.0.0.1:9001:9001"]
+    volumes: ["storage-data:/data"]
+  storage-init:
+    image: vaultshare-mc:source-7394ce0d
+    build:
+      context: ./docker/storage
+      target: mc
+    depends_on: [minio]
+    environment:
+      STORAGE_ACCESS_KEY: ${STORAGE_ACCESS_KEY}
+      STORAGE_SECRET_KEY: ${STORAGE_SECRET_KEY}
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        set -eu
+        attempt=0
+        until mc alias set local http://minio:9000 "$$STORAGE_ACCESS_KEY" "$$STORAGE_SECRET_KEY"; do
+          attempt=$$((attempt + 1))
+          if [ "$$attempt" -ge 60 ]; then echo 'Object storage initialization timed out.' >&2; exit 1; fi
+          sleep 2
+        done
+        mc ready local
+        mc mb --ignore-existing local/vaultshare
+        mc version enable local/vaultshare
+        mc anonymous set none local/vaultshare
+  mailpit:
+    image: axllent/mailpit:v1.27
+    ports: ["127.0.0.1:8025:8025", "127.0.0.1:1025:1025"]
+  migrate:
+    <<: *api
+    command: ["--migrate"]
+    environment:
+      <<: *api-environment
+      Workers__Enabled: "false"
+      ConnectionStrings__VaultShare: "Server=sql,1433;Database=VaultShare;User Id=sa;Password=${SQL_PASSWORD};Encrypt=true;TrustServerCertificate=true"
+      Migration__RuntimePassword: ${APP_DB_PASSWORD}
+  api:
+    <<: *api
+    ports: ["127.0.0.1:7001:8080"]
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      mailpit:
+        condition: service_started
+  web:
+    build: ../vaultshare-web-main
+    ports: ["8443:8443", "9443:9443"]
+    volumes: ["./secrets/localhost.crt:/certs/localhost.crt:ro", "./secrets/localhost.key:/certs/localhost.key:ro"]
+    depends_on: [api, minio]
+    networks:
+      default:
+        ipv4_address: ${PROXY_IPV4:-172.30.110.10}
+networks:
+  default:
+    ipam:
+      config:
+        - subnet: ${COMPOSE_SUBNET:-172.30.110.0/24}
+volumes:
+  sql-data:
+  storage-data:

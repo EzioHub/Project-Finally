@@ -1,0 +1,56 @@
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 34px;
+  padding: 0 11px;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-control);
+  color: var(--muted);
+  font: var(--type-data-sm);
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  transition:
+    background-color var(--dur-small) var(--ease),
+    border-color var(--dur-small) var(--ease),
+    color var(--dur-small) var(--ease),
+    transform var(--dur-small) var(--spring);
+}
+
+.btn:hover {
+  background: var(--raised);
+  border-color: var(--brass-line);
+  color: var(--text);
+}
+
+.btn:active {
+  transform: translateY(1px) scale(0.97);
+}
+
+.compact {
+  width: 34px;
+  padding: 0;
+}
+
+.icon {
+  display: inline-flex;
+  color: var(--brass);
+}
+
+.label {
+  font-weight: 500;
+}
+
+@media (max-width: 639px) {
+  .btn:not(.compact) {
+    width: 32px;
+    height: 32px;
+    padding: 0;
+  }
+
+  .label {
+    display: none;
+  }
+}

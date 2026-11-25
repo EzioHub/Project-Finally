@@ -1,0 +1,93 @@
+.grid {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 36px;
+  padding-top: 18px;
+}
+
+.nav {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  align-self: start;
+  position: sticky;
+  top: 78px;
+}
+
+.link {
+  padding: 10px 14px;
+  border-left: 2px solid transparent;
+  border-radius: 0 var(--radius-control) var(--radius-control) 0;
+  font: var(--type-body-sm);
+  color: var(--muted);
+  transition:
+    background-color var(--dur-small) var(--ease),
+    color var(--dur-small) var(--ease),
+    border-color var(--dur-small) var(--ease);
+}
+
+.link:hover {
+  background: var(--raised);
+  color: var(--text);
+}
+
+.active {
+  border-left-color: var(--text);
+  background: var(--raised);
+  color: var(--text);
+  font-weight: 600;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+  padding-left: 36px;
+  border-left: 1px solid var(--rule-soft);
+}
+
+/* below 900px: compact horizontal strip fitting cleanly inside tablet & phone widths */
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  .nav {
+    position: relative;
+    width: 100%;
+    min-width: 0;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    border-bottom: 1px solid var(--rule);
+    scrollbar-width: none;
+  }
+
+  .nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .link {
+    flex: none;
+    padding: 9px 10px;
+    font-size: 0.78rem;
+    border-left: 0;
+    border-bottom: 2px solid transparent;
+    border-radius: 0;
+    white-space: nowrap;
+  }
+
+  .active {
+    border-bottom-color: var(--text);
+    background: none;
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  .content {
+    padding-left: 0;
+    border-left: 0;
+  }
+}

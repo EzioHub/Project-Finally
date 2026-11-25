@@ -1,0 +1,138 @@
+.button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-8);
+  height: 42px;
+  padding: 0 20px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-control);
+  font: var(--type-body-sm);
+  font-size: 0.84375rem;
+  font-weight: 600;
+  letter-spacing: 0.005em;
+  white-space: nowrap;
+  transition:
+    background-color var(--dur-small) var(--ease),
+    border-color var(--dur-small) var(--ease),
+    color var(--dur-small) var(--ease),
+    box-shadow var(--dur-small) var(--ease),
+    transform var(--dur-small) var(--spring);
+}
+
+.button:active:not(:disabled) {
+  transform: translateY(1px) scale(0.985);
+  transition-duration: var(--dur-press);
+  transition-timing-function: var(--ease);
+}
+
+.button svg {
+  transition: transform var(--dur-small) var(--spring);
+}
+
+.sm {
+  height: 34px;
+  padding: 0 13px;
+  font-size: 0.8rem;
+}
+
+.lg {
+  height: 48px;
+  padding: 0 24px;
+  font-size: 0.9rem;
+}
+
+.block {
+  display: flex;
+  width: 100%;
+}
+
+.iconOnly {
+  padding: 0;
+  width: 40px;
+}
+
+.iconOnly.sm {
+  width: 34px;
+}
+
+.primary {
+  background: var(--cta-bg);
+  border-color: transparent;
+  color: var(--cta-text);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
+}
+
+.primary:hover:not(:disabled) {
+  background: var(--cta-hover);
+}
+
+.soft {
+  background: var(--raised);
+  border-color: var(--rule);
+  color: var(--text);
+}
+
+.soft:hover:not(:disabled) {
+  background: var(--elevated);
+  border-color: var(--brass-line);
+}
+
+.ghost {
+  background: transparent;
+  border-color: var(--rule);
+  color: var(--text);
+}
+
+.ghost:hover:not(:disabled) {
+  background: var(--raised);
+  border-color: var(--brass-line);
+}
+
+.danger {
+  background: var(--danger-soft);
+  border-color: color-mix(in srgb, var(--danger) 60%, transparent);
+  color: var(--danger);
+}
+
+.danger:hover:not(:disabled) {
+  background: var(--danger);
+  border-color: var(--danger);
+  color: #fffdf9;
+}
+
+.button:disabled:not([aria-busy]) {
+  background: var(--raised);
+  border-color: var(--rule-soft);
+  border-style: solid;
+  color: var(--faint);
+  opacity: 0.65;
+  box-shadow: none;
+  filter: none;
+}
+
+.button[aria-busy] {
+  cursor: progress;
+}
+
+.spinner {
+  width: 14px;
+  height: 14px;
+  border: 1.5px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 639px) {
+  .lg {
+    height: 50px;
+  }
+}

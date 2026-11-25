@@ -1,0 +1,40 @@
+.grid {
+  margin: 0;
+  font: var(--type-data-sm);
+  font-size: 0.6875rem;
+  line-height: 1.25rem;
+  letter-spacing: 0.04em;
+  white-space: pre;
+  overflow: hidden;
+  transition: opacity var(--dur-small) var(--ease);
+}
+
+.line {
+  display: block;
+  min-height: 1.25rem;
+}
+
+.ink {
+  color: #7d847b;
+}
+
+.paper {
+  color: var(--ink-body);
+}
+
+/* before the first seal: real random bytes, dimmed, so nothing jumps when the real ones land */
+.pending {
+  opacity: 0.45;
+}
+
+.flipped {
+  color: #fff;
+  background: var(--signal-danger);
+  outline: 1px solid #e2705f;
+  border-radius: 1px;
+}
+
+.more {
+  color: inherit;
+  opacity: 0.6;
+}

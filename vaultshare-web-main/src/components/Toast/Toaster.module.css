@@ -1,0 +1,72 @@
+.stack {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-8);
+  width: min(390px, calc(100vw - 32px));
+}
+
+.toast {
+  display: flex;
+  align-items: center;
+  gap: var(--s-12);
+  padding: 13px 14px 13px 0;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-overlay);
+  font: var(--type-body-sm);
+  animation: slide var(--dur-panel) var(--ease-machined);
+}
+
+.toast p {
+  flex: 1;
+}
+
+.toast button {
+  color: var(--faint);
+  font-size: 1.1rem;
+  line-height: 1;
+}
+
+.toast .action {
+  font: var(--type-body-sm);
+  font-weight: 600;
+  color: var(--brass);
+}
+
+.bar {
+  align-self: stretch;
+  width: 3px;
+  border-radius: 0 2px 2px 0;
+  background: var(--brass);
+}
+
+.ok .bar {
+  background: var(--accent);
+}
+
+.warn .bar {
+  background: var(--warn);
+}
+
+.danger .bar {
+  background: var(--danger);
+}
+
+@keyframes slide {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@media (max-width: 639px) {
+  .stack {
+    right: 16px;
+    bottom: 80px;
+  }
+}

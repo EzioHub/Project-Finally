@@ -1,0 +1,20 @@
+.mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font: var(--type-label);
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+  color: var(--faint);
+}
+
+.num {
+  color: var(--brass);
+  font-weight: 600;
+}
+
+.rule {
+  width: 24px;
+  height: 1px;
+  background: linear-gradient(90deg, var(--brass), var(--rule));
+}

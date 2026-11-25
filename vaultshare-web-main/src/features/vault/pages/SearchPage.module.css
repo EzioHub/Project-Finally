@@ -1,0 +1,139 @@
+.title {
+  padding: 34px 0 20px;
+  font: var(--type-h1);
+  font-size: 1.75rem;
+  letter-spacing: var(--ls-h1);
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.reset {
+  margin-left: 6px;
+  font: var(--type-data-sm);
+  color: var(--faint);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.stats {
+  padding: 16px 0 6px;
+  font: var(--type-data-sm);
+  color: var(--faint);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr) 160px 50px 110px 90px;
+  align-items: center;
+  gap: 14px;
+  min-height: 66px;
+  border-bottom: 1px solid var(--rule-soft);
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.text button {
+  overflow: hidden;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font: var(--type-body-sm);
+  font-weight: 500;
+}
+
+.text button:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.text mark {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-radius: 2px;
+}
+
+.text span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font: var(--type-data-sm);
+  color: var(--accent);
+}
+
+.vault,
+.owner {
+  font: var(--type-body-sm);
+  color: var(--muted);
+}
+
+.mono,
+.when {
+  font: var(--type-data-sm);
+  color: var(--faint);
+}
+
+.when {
+  text-align: right;
+}
+
+.note {
+  margin-top: 18px;
+  font: var(--type-data-sm);
+  color: var(--faint);
+}
+
+/* tablet: the owner column goes */
+@media (max-width: 1023px) {
+  .row {
+    grid-template-columns: 30px minmax(0, 1fr) 130px 40px 80px;
+  }
+
+  .owner {
+    display: none;
+  }
+}
+
+/* phone: icon and name, then vault and time under it */
+@media (max-width: 639px) {
+  .row {
+    grid-template-columns: 30px minmax(0, 1fr) auto;
+    grid-template-areas:
+      'kind text when'
+      'kind vault mono';
+    row-gap: 2px;
+    padding: 10px 0;
+  }
+
+  .row > :first-child {
+    grid-area: kind;
+  }
+
+  .text {
+    grid-area: text;
+  }
+
+  .vault {
+    grid-area: vault;
+    font: var(--type-data-sm);
+  }
+
+  .mono {
+    grid-area: mono;
+    text-align: right;
+  }
+
+  .when {
+    grid-area: when;
+  }
+}

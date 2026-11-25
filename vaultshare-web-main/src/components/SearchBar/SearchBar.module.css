@@ -1,0 +1,85 @@
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--input-bg);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-control);
+  color: var(--faint);
+  box-shadow: var(--input-inset);
+  transition:
+    border-color var(--dur-small) var(--ease),
+    box-shadow var(--dur-small) var(--ease),
+    color var(--dur-small) var(--ease);
+}
+
+.bar:hover {
+  border-color: color-mix(in srgb, var(--brass) 40%, var(--rule));
+}
+
+.bar:focus-within {
+  border-color: var(--brass);
+  box-shadow: 0 0 0 3px var(--brass-soft);
+  color: var(--brass);
+}
+
+.md {
+  height: 36px;
+  padding: 0 11px;
+}
+
+.lg {
+  height: 48px;
+  padding: 0 16px;
+  gap: 14px;
+}
+
+.icon {
+  flex: none;
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  background: none;
+  border: 0;
+  outline: none;
+  font: var(--type-body-sm);
+  color: var(--text);
+}
+
+.lg .input {
+  font: var(--type-body);
+}
+
+.input::placeholder {
+  color: var(--faint);
+}
+
+.input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.kbd {
+  flex: none;
+  padding: 2px 5px;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  background: var(--surface);
+  font: var(--type-data-sm);
+  font-size: 0.6rem;
+  color: var(--faint);
+  white-space: nowrap;
+}
+
+.input:focus-visible {
+  outline: none;
+}
+
+/* prevent placeholder clipping against Ctrl K on narrower laptop/tablet widths */
+@media (max-width: 1120px) {
+  .md .kbd {
+    display: none;
+  }
+}

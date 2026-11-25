@@ -1,0 +1,132 @@
+/* shared by the onboarding / sign-in pages */
+
+.title {
+  font: var(--type-h1);
+  font-size: clamp(1.75rem, 1.5rem + 0.8vw, 2.15rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: var(--ls-h1);
+  color: var(--text);
+}
+
+.lead {
+  max-width: 520px;
+  font: var(--type-body-sm);
+  line-height: 1.62;
+  color: var(--muted);
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-20);
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-16);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.links {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 18px;
+  border-top: 1px solid var(--rule-soft);
+  font: var(--type-body-sm);
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
+.links a,
+.link {
+  color: var(--text);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: var(--rule);
+  text-underline-offset: 3px;
+  transition: text-decoration-color var(--dur-small) var(--ease);
+}
+
+.links a:hover,
+.link:hover {
+  text-decoration-color: var(--text);
+}
+
+.accentLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font: var(--type-body-sm);
+  font-weight: 500;
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-color: var(--rule);
+  text-underline-offset: 3px;
+  transition: text-decoration-color var(--dur-small) var(--ease);
+}
+
+.accentLink:hover {
+  text-decoration-color: var(--text);
+}
+
+.note {
+  font: var(--type-micro);
+  color: var(--faint);
+}
+
+.mono {
+  font: var(--type-data-sm);
+  color: var(--faint);
+}
+
+.error {
+  font: var(--type-data-sm);
+  color: var(--danger);
+}
+
+.label {
+  font: var(--type-label);
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.footerEnd {
+  margin-left: auto;
+}
+
+.phoneNote {
+  display: none;
+}
+
+@media (max-width: 639px) {
+  .phoneNote {
+    display: flex;
+    gap: 14px;
+    padding: 14px 16px;
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-card);
+  }
+}
+
+.phoneNoteIcon {
+  flex: none;
+  margin-top: 2px;
+  color: var(--accent);
+}
+
+.phoneNoteTitle {
+  margin-bottom: 4px;
+  font: var(--type-body-sm);
+  font-weight: 600;
+}

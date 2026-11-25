@@ -1,0 +1,145 @@
+.page {
+  position: relative;
+  min-height: 100%;
+}
+
+.head {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: var(--s-24);
+  padding: 36px 0 24px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.head::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 84px;
+  height: 1.5px;
+  background: var(--brass);
+}
+
+.title {
+  font: var(--type-h1);
+  font-size: clamp(2.1rem, 1.75rem + 1vw, 2.75rem);
+  line-height: 1.04;
+  letter-spacing: var(--ls-h1);
+  color: var(--text);
+}
+
+.meta {
+  margin-top: 10px;
+  font: var(--type-data-sm);
+  letter-spacing: 0.03em;
+  color: var(--faint);
+  white-space: pre-wrap;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 2px;
+}
+
+.foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 4px;
+  font: var(--type-data-sm);
+  color: var(--faint);
+}
+
+.empty {
+  padding-top: 56px;
+}
+
+.emptyDrop {
+  max-width: 712px;
+  margin: 40px auto 0;
+}
+
+.dragging::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 1.5px dashed var(--brass);
+  border-radius: var(--radius-panel);
+  background: var(--brass-soft);
+  pointer-events: none;
+}
+
+.dropHint {
+  position: fixed;
+  left: 50%;
+  bottom: 40px;
+  z-index: 5;
+  transform: translateX(-50%);
+  padding: 11px 20px;
+  border: 1px solid var(--brass);
+  border-radius: var(--radius-control);
+  background: var(--code-bg);
+  color: var(--brass);
+  font: var(--type-body-sm);
+  font-weight: 600;
+  box-shadow: var(--shadow-overlay);
+  pointer-events: none;
+}
+
+.notice {
+  margin-top: 16px;
+}
+
+.fab {
+  display: none;
+}
+
+@media (max-width: 1023px) {
+  .head {
+    flex-wrap: wrap;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 639px) {
+  .head {
+    padding: 24px 0 18px;
+  }
+
+  .title {
+    font-size: 2rem;
+  }
+
+  .actions > :last-child,
+  .foot > :last-child {
+    display: none;
+  }
+
+  .fab {
+    position: fixed;
+    right: 16px;
+    bottom: calc(var(--tabbar-h) + 16px + env(safe-area-inset-bottom));
+    z-index: 30;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    border-radius: var(--radius-card);
+    background: var(--accent);
+    color: var(--on-accent);
+    box-shadow: var(--shadow-overlay);
+  }
+
+  .empty {
+    padding-top: 32px;
+  }
+
+  .emptyDrop {
+    display: none;
+  }
+}

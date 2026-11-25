@@ -1,0 +1,43 @@
+.box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  background: var(--code-bg);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-control);
+  font-family: var(--font-mono);
+  font-size: 0.5625rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  box-shadow: var(--bevel-top);
+}
+
+.pdf {
+  background: var(--danger-soft);
+  border-color: color-mix(in srgb, var(--danger) 40%, transparent);
+  color: var(--danger);
+}
+
+.data {
+  background: var(--accent-soft);
+  border-color: var(--accent-line);
+  color: var(--accent);
+}
+
+.media {
+  background: var(--brass-soft);
+  border-color: var(--brass-line);
+  color: var(--brass);
+}
+
+.doc {
+  background: var(--raised);
+  border-color: var(--rule);
+  color: var(--text);
+}
+
+.other {
+  color: var(--muted);
+}

@@ -1,0 +1,125 @@
+.card {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 20px 22px;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-card);
+  cursor: pointer;
+  transition:
+    border-color var(--dur-small) var(--ease),
+    background-color var(--dur-small) var(--ease),
+    transform var(--dur-small) var(--spring),
+    box-shadow var(--dur-small) var(--ease);
+}
+
+.card:hover {
+  border-color: var(--brass-line);
+  background: var(--raised);
+  transform: translateY(-1px);
+}
+
+.checked,
+.checked:hover {
+  background: var(--raised);
+  border-color: var(--focus-border);
+  box-shadow: 0 0 0 1px var(--focus-ring);
+}
+
+.disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+
+.disabled:hover {
+  border-color: var(--rule);
+  transform: none;
+}
+
+.input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  z-index: 1;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.disabled .input {
+  cursor: default;
+  pointer-events: none;
+}
+
+.radio {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-top: 12px;
+  border: 1.5px solid var(--faint);
+  border-radius: 50%;
+  transition: border-color var(--dur-small) var(--ease);
+}
+
+.checked .radio {
+  border-color: var(--text);
+  background: radial-gradient(var(--text) 0 4.5px, transparent 5.5px);
+}
+
+.input:focus-visible ~ .radio {
+  outline: 2px solid var(--muted);
+  outline-offset: 2px;
+}
+
+.icon {
+  flex: none;
+  margin-top: 6px;
+  color: var(--muted);
+}
+
+.checked .icon {
+  color: var(--text);
+}
+
+.body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.title {
+  font: var(--type-h3);
+  color: var(--text);
+}
+
+.text {
+  font: var(--type-body-sm);
+  color: var(--muted);
+}
+
+.meta {
+  margin-top: 6px;
+  font: var(--type-data-sm);
+  color: var(--brass);
+}
+
+.tag {
+  flex: none;
+}
+
+@media (max-width: 639px) {
+  .card {
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 16px;
+  }
+
+  .icon {
+    display: none;
+  }
+}

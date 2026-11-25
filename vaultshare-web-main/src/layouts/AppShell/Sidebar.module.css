@@ -1,0 +1,255 @@
+.rail {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  visibility: visible;
+  transform: none;
+  background: var(--rail-bg);
+  border-right: 1px solid var(--rule);
+  overflow-y: auto;
+}
+
+.rail:focus {
+  outline: none;
+}
+
+.logo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 22px 22px 24px;
+  border-bottom: 1px solid var(--rule-soft);
+  margin-bottom: 14px;
+}
+
+.close {
+  display: none;
+  padding: 6px;
+  margin: -6px -6px -6px 0;
+  border-radius: var(--radius-control);
+  color: var(--muted);
+}
+
+.close:hover {
+  background: var(--raised);
+  color: var(--text);
+}
+
+.nav {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 0 12px;
+}
+
+.marker {
+  position: absolute;
+  top: 0;
+  left: 12px;
+  width: 2.5px;
+  height: 38px;
+  background: var(--text);
+  border-radius: 2px;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    transform var(--dur-panel) var(--spring),
+    height var(--dur-panel) var(--spring),
+    opacity var(--dur-small) var(--ease);
+}
+
+.link {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  height: 38px;
+  padding: 0 14px;
+  border-radius: var(--radius-control);
+  font: var(--type-body-sm);
+  font-size: 0.85rem;
+  color: var(--muted);
+  transition:
+    color var(--dur-small) var(--ease),
+    background-color var(--dur-small) var(--ease);
+}
+
+.link svg {
+  color: var(--faint);
+  transition:
+    color var(--dur-small) var(--ease),
+    transform var(--dur-small) var(--spring);
+}
+
+.link:hover {
+  background: var(--raised);
+  color: var(--text);
+}
+
+.link:hover svg {
+  color: var(--text);
+}
+
+.active {
+  background: var(--raised);
+  color: var(--text);
+  font-weight: 600;
+}
+
+.active svg {
+  color: var(--text);
+}
+
+.section {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 24px 20px 10px;
+  padding-top: 16px;
+  border-top: 1px solid var(--rule-soft);
+}
+
+.sectionTitle {
+  font: var(--type-label);
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+  color: var(--faint);
+}
+
+.add {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-control);
+  color: var(--muted);
+  transition:
+    border-color var(--dur-small) var(--ease),
+    color var(--dur-small) var(--ease),
+    background-color var(--dur-small) var(--ease);
+}
+
+.add:hover {
+  color: var(--brass);
+  border-color: var(--brass-line);
+  background: var(--brass-soft);
+}
+
+.vaults {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 0 12px;
+}
+
+.vault {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  height: 34px;
+  padding: 0 12px;
+  border-radius: var(--radius-control);
+  font: var(--type-body-sm);
+  font-size: 0.8125rem;
+  color: var(--muted);
+  transition:
+    background-color var(--dur-small) var(--ease),
+    color var(--dur-small) var(--ease);
+}
+
+.vault:hover {
+  background: var(--raised);
+  color: var(--text);
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  flex: none;
+  border: 1px solid var(--faint);
+  transform: rotate(45deg);
+  background: transparent;
+}
+
+.vaultActive {
+  background: var(--raised);
+  color: var(--text);
+  font-weight: 600;
+  box-shadow: inset 2px 0 0 var(--text);
+}
+
+.vaultActive .dot {
+  background: var(--text);
+  border-color: var(--text);
+}
+
+.vaultName {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.count {
+  padding: 1px 6px;
+  border-radius: 3px;
+  background: var(--code-bg);
+  font: var(--type-data-sm);
+  font-size: 0.625rem;
+  color: var(--faint);
+}
+
+.vaultSkeleton {
+  padding: 11px 12px;
+}
+
+.error {
+  padding: 8px 12px;
+  font: var(--type-micro);
+  color: var(--danger);
+}
+
+.footer {
+  margin: auto 14px 0;
+  padding: 14px 4px 18px;
+  border-top: 1px solid var(--rule-soft);
+}
+
+@media (max-width: 1023px) {
+  .rail {
+    position: fixed;
+    left: 0;
+    z-index: 60;
+    width: min(var(--rail-w), 86vw);
+    height: 100dvh;
+    box-shadow: var(--shadow-overlay);
+    transform: translateX(-100%);
+    visibility: hidden;
+    transition:
+      transform var(--dur-panel) var(--ease-machined),
+      visibility 0s var(--dur-panel);
+  }
+
+  .open {
+    transform: none;
+    visibility: visible;
+    transition: transform var(--dur-panel) var(--ease-machined);
+  }
+
+  .close {
+    display: inline-flex;
+  }
+
+  .link {
+    height: 44px;
+  }
+
+  .vault {
+    height: 40px;
+  }
+}

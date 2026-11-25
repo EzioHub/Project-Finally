@@ -1,0 +1,32 @@
+{
+	auto_https off
+}
+https://localhost:8443 {
+	tls /certs/localhost.crt /certs/localhost.key {
+		protocols tls1.3 tls1.3
+	}
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options nosniff
+		Referrer-Policy no-referrer
+		X-Frame-Options DENY
+		Content-Security-Policy "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://localhost:9443; font-src 'self'; connect-src 'self' https://localhost:9443; worker-src 'self' blob:; frame-src blob:; object-src 'none'; base-uri 'self'; frame-ancestors 'none'"
+	}
+	handle /api/* {
+		reverse_proxy api:8080
+	}
+	handle /health/* {
+		reverse_proxy api:8080
+	}
+	handle {
+		root * /srv
+		try_files {path} /index.html
+		file_server
+	}
+}
+https://localhost:9443 {
+	tls /certs/localhost.crt /certs/localhost.key {
+		protocols tls1.3 tls1.3
+	}
+	reverse_proxy minio:9000
+}

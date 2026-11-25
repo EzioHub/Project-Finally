@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/VaultShare.Api/VaultShare.Api.csproj" />
+    <Project Path="src/VaultShare.Application/VaultShare.Application.csproj" />
+    <Project Path="src/VaultShare.Domain/VaultShare.Domain.csproj" />
+    <Project Path="src/VaultShare.Infrastructure/VaultShare.Infrastructure.csproj" />
+  </Folder>
+</Solution>

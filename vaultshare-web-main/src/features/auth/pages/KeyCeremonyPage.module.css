@@ -1,0 +1,147 @@
+.heroHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.heroCopy {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  flex: 1;
+}
+
+.heroEmblem {
+  flex: none;
+  max-width: 132px;
+  margin: -10px -6px -14px 0;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 18px;
+  background: var(--code-bg);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-card);
+}
+
+.cardTitle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font: var(--type-h3);
+  font-size: 0.95rem;
+}
+
+.cardText {
+  font: var(--type-micro);
+  color: var(--muted);
+}
+
+.cardMeta {
+  margin-top: 8px;
+  font: var(--type-data-sm);
+  color: var(--accent);
+}
+
+.pine {
+  color: var(--accent);
+}
+
+.amber {
+  color: var(--warn);
+}
+
+.password {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  max-width: 600px;
+}
+
+.password > :first-child {
+  flex: 1;
+}
+
+.password button {
+  margin-top: 24px;
+  height: 48px;
+}
+
+.kitText {
+  margin-top: 4px;
+  font: var(--type-body-sm);
+  color: var(--muted);
+}
+
+.seal {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  padding: 20px;
+  border: 1px solid var(--accent-line);
+  border-radius: var(--radius-card);
+  background: var(--accent-soft);
+}
+
+.sealMark {
+  animation: stamp 650ms var(--ease-machined) both;
+}
+
+@keyframes stamp {
+  from {
+    transform: scale(1.12) rotate(-6deg);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+.sealText {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+  min-width: 0;
+}
+
+@media (max-width: 639px) {
+  .heroHead {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .heroEmblem {
+    display: none;
+  }
+
+  .cards {
+    grid-template-columns: 1fr;
+  }
+
+  .password {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .password button {
+    margin-top: 0;
+  }
+
+  .seal {
+    flex-direction: column;
+    align-items: center;
+  }
+}

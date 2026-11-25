@@ -1,0 +1,68 @@
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text);
+}
+
+.mark {
+  width: 28px;
+  height: 28px;
+  flex: none;
+  transition: transform var(--dur-panel) var(--ease-machined);
+}
+
+.logo:hover .mark {
+  transform: translateY(-1px);
+}
+
+.shield {
+  fill: var(--raised);
+  stroke: var(--text);
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+}
+
+.chevron {
+  fill: none;
+  stroke: var(--text);
+  stroke-width: 2.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.core {
+  fill: var(--accent);
+}
+
+.name {
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.022em;
+}
+
+.logo[data-size='lg'] .mark {
+  width: 34px;
+  height: 34px;
+}
+
+.logo[data-size='lg'] .name {
+  font-size: 1.25rem;
+}
+
+@media (max-width: 639px) {
+  .logo {
+    gap: 8px;
+  }
+
+  .mark {
+    width: 24px;
+    height: 24px;
+  }
+
+  .name {
+    font-size: 0.96rem;
+  }
+}

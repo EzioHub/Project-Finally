@@ -1,0 +1,655 @@
+{
+  "contractRoutes": 107,
+  "implementedOperations": 111,
+  "missing": [],
+  "routes": [
+    {
+      "source": "account.ts",
+      "contract": "POST /api/v1/me/password",
+      "implementation": "POST /api/v1/me/password",
+      "covered": true
+    },
+    {
+      "source": "mfa.ts",
+      "contract": "POST /api/v1/mfa/recovery-codes/confirm",
+      "implementation": "POST /api/v1/mfa/recovery-codes/confirm",
+      "covered": true
+    },
+    {
+      "source": "mfa.ts",
+      "contract": "POST /api/v1/mfa/recovery-codes",
+      "implementation": "POST /api/v1/mfa/recovery-codes",
+      "covered": true
+    },
+    {
+      "source": "mfa.ts",
+      "contract": "POST /api/v1/mfa/webauthn/register",
+      "implementation": "POST /api/v1/mfa/webauthn/register",
+      "covered": true
+    },
+    {
+      "source": "mfa.ts",
+      "contract": "POST /api/v1/mfa/webauthn/options",
+      "implementation": "POST /api/v1/mfa/webauthn/options",
+      "covered": true
+    },
+    {
+      "source": "mfa.ts",
+      "contract": "POST /api/v1/mfa/totp/confirm",
+      "implementation": "POST /api/v1/mfa/totp/confirm",
+      "covered": true
+    },
+    {
+      "source": "mfa.ts",
+      "contract": "POST /api/v1/mfa/totp/setup",
+      "implementation": "POST /api/v1/mfa/totp/setup",
+      "covered": true
+    },
+    {
+      "source": "members.ts",
+      "contract": "POST /api/v1/grants/:invitationId/complete",
+      "implementation": "POST /api/v1/grants/{grantId}/complete",
+      "covered": true
+    },
+    {
+      "source": "members.ts",
+      "contract": "GET /api/v1/grants/pending",
+      "implementation": "GET /api/v1/grants/pending",
+      "covered": true
+    },
+    {
+      "source": "members.ts",
+      "contract": "DELETE /api/v1/invitations/:id",
+      "implementation": "DELETE /api/v1/invitations/{invitationId}",
+      "covered": true
+    },
+    {
+      "source": "members.ts",
+      "contract": "GET /api/v1/vaults/:vaultId/invitations",
+      "implementation": "GET /api/v1/vaults/{vaultId}/invitations",
+      "covered": true
+    },
+    {
+      "source": "members.ts",
+      "contract": "POST /api/v1/vaults/:vaultId/invitations",
+      "implementation": "POST /api/v1/vaults/{vaultId}/invitations",
+      "covered": true
+    },
+    {
+      "source": "members.ts",
+      "contract": "DELETE /api/v1/vaults/:vaultId/members/:userId",
+      "implementation": "DELETE /api/v1/vaults/{vaultId}/members/{userId}",
+      "covered": true
+    },
+    {
+      "source": "members.ts",
+      "contract": "PATCH /api/v1/vaults/:vaultId/members/:userId",
+      "implementation": "PATCH /api/v1/vaults/{vaultId}/members/{userId}",
+      "covered": true
+    },
+    {
+      "source": "me.ts",
+      "contract": "GET /api/v1/users/lookup",
+      "implementation": "GET /api/v1/users/lookup",
+      "covered": true
+    },
+    {
+      "source": "me.ts",
+      "contract": "PUT /api/v1/me/avatar",
+      "implementation": "PUT /api/v1/me/avatar",
+      "covered": true
+    },
+    {
+      "source": "me.ts",
+      "contract": "PATCH /api/v1/me",
+      "implementation": "PATCH /api/v1/me",
+      "covered": true
+    },
+    {
+      "source": "me.ts",
+      "contract": "GET /api/v1/me",
+      "implementation": "GET /api/v1/me",
+      "covered": true
+    },
+    {
+      "source": "library.ts",
+      "contract": "POST /api/v1/files/bulk",
+      "implementation": "POST /api/v1/files/bulk",
+      "covered": true
+    },
+    {
+      "source": "library.ts",
+      "contract": "GET /api/v1/files/index",
+      "implementation": "GET /api/v1/files/index",
+      "covered": true
+    },
+    {
+      "source": "library.ts",
+      "contract": "GET /api/v1/files/trash",
+      "implementation": "GET /api/v1/files/trash",
+      "covered": true
+    },
+    {
+      "source": "library.ts",
+      "contract": "DELETE /api/v1/files/recent",
+      "implementation": "DELETE /api/v1/files/recent",
+      "covered": true
+    },
+    {
+      "source": "library.ts",
+      "contract": "GET /api/v1/files/recent",
+      "implementation": "GET /api/v1/files/recent",
+      "covered": true
+    },
+    {
+      "source": "library.ts",
+      "contract": "GET /api/v1/files/favorites",
+      "implementation": "GET /api/v1/files/favorites",
+      "covered": true
+    },
+    {
+      "source": "mfa.ts",
+      "contract": "GET /api/v1/mfa/factors",
+      "implementation": "GET /api/v1/mfa/factors",
+      "covered": true
+    },
+    {
+      "source": "keys.ts",
+      "contract": "GET /api/v1/keys/me",
+      "implementation": "GET /api/v1/keys/me",
+      "covered": true
+    },
+    {
+      "source": "mfa.ts",
+      "contract": "DELETE /api/v1/mfa/factors/:id",
+      "implementation": "DELETE /api/v1/mfa/factors/{id}",
+      "covered": true
+    },
+    {
+      "source": "notifications.ts",
+      "contract": "POST /api/v1/notifications/read-all",
+      "implementation": "POST /api/v1/notifications/read-all",
+      "covered": true
+    },
+    {
+      "source": "vaults.ts",
+      "contract": "GET /api/v1/vaults/:vaultId/members",
+      "implementation": "GET /api/v1/vaults/{vaultId}/members",
+      "covered": true
+    },
+    {
+      "source": "vaults.ts",
+      "contract": "PATCH /api/v1/vaults/:vaultId",
+      "implementation": "PATCH /api/v1/vaults/{vaultId}",
+      "covered": true
+    },
+    {
+      "source": "vaults.ts",
+      "contract": "GET /api/v1/vaults/:vaultId",
+      "implementation": "GET /api/v1/vaults/{vaultId}",
+      "covered": true
+    },
+    {
+      "source": "vaults.ts",
+      "contract": "POST /api/v1/vaults",
+      "implementation": "POST /api/v1/vaults",
+      "covered": true
+    },
+    {
+      "source": "vaults.ts",
+      "contract": "GET /api/v1/vaults",
+      "implementation": "GET /api/v1/vaults",
+      "covered": true
+    },
+    {
+      "source": "sharing.ts",
+      "contract": "POST /api/v1/public/links/:token/download",
+      "implementation": "POST /api/v1/public/links/{token}/download",
+      "covered": true
+    },
+    {
+      "source": "sharing.ts",
+      "contract": "GET /api/v1/public/links/:token",
+      "implementation": "GET /api/v1/public/links/{token}",
+      "covered": true
+    },
+    {
+      "source": "sharing.ts",
+      "contract": "DELETE /api/v1/links/:linkId",
+      "implementation": "DELETE /api/v1/links/{linkId}",
+      "covered": true
+    },
+    {
+      "source": "sharing.ts",
+      "contract": "GET /api/v1/links",
+      "implementation": "GET /api/v1/links",
+      "covered": true
+    },
+    {
+      "source": "sharing.ts",
+      "contract": "POST /api/v1/files/:fileId/links",
+      "implementation": "POST /api/v1/files/{fileId}/links",
+      "covered": true
+    },
+    {
+      "source": "sharing.ts",
+      "contract": "GET /api/v1/shares/outgoing",
+      "implementation": "GET /api/v1/shares/outgoing",
+      "covered": true
+    },
+    {
+      "source": "sharing.ts",
+      "contract": "GET /api/v1/shares/incoming",
+      "implementation": "GET /api/v1/shares/incoming",
+      "covered": true
+    },
+    {
+      "source": "sharing.ts",
+      "contract": "DELETE /api/v1/files/:fileId/shares/:userId",
+      "implementation": "DELETE /api/v1/files/{fileId}/shares/{userId}",
+      "covered": true
+    },
+    {
+      "source": "sharing.ts",
+      "contract": "PATCH /api/v1/files/:fileId/shares/:userId",
+      "implementation": "PATCH /api/v1/files/{fileId}/shares/{userId}",
+      "covered": true
+    },
+    {
+      "source": "sharing.ts",
+      "contract": "POST /api/v1/files/:fileId/shares",
+      "implementation": "POST /api/v1/files/{fileId}/shares",
+      "covered": true
+    },
+    {
+      "source": "sharing.ts",
+      "contract": "GET /api/v1/files/:fileId/shares",
+      "implementation": "GET /api/v1/files/{fileId}/shares",
+      "covered": true
+    },
+    {
+      "source": "rekey.ts",
+      "contract": "POST /api/v1/versions/:versionId/rekey/:rekeyId/commit",
+      "implementation": "POST /api/v1/versions/{versionId}/rekey/{rekeyId}/commit",
+      "covered": true
+    },
+    {
+      "source": "rekey.ts",
+      "contract": "DELETE /api/v1/versions/:versionId/rekey/:rekeyId",
+      "implementation": "DELETE /api/v1/versions/{versionId}/rekey/{rekeyId}",
+      "covered": true
+    },
+    {
+      "source": "rekey.ts",
+      "contract": "POST /api/v1/versions/:versionId/rekey/:rekeyId/urls",
+      "implementation": "POST /api/v1/versions/{versionId}/rekey/{rekeyId}/urls",
+      "covered": true
+    },
+    {
+      "source": "rekey.ts",
+      "contract": "POST /api/v1/versions/:versionId/rekey",
+      "implementation": "POST /api/v1/versions/{versionId}/rekey",
+      "covered": true
+    },
+    {
+      "source": "notifications.ts",
+      "contract": "PUT /api/v1/notification-settings",
+      "implementation": "PUT /api/v1/notification-settings",
+      "covered": true
+    },
+    {
+      "source": "notifications.ts",
+      "contract": "GET /api/v1/notification-settings",
+      "implementation": "GET /api/v1/notification-settings",
+      "covered": true
+    },
+    {
+      "source": "notifications.ts",
+      "contract": "POST /api/v1/notifications/:id/read",
+      "implementation": "POST /api/v1/notifications/{id}/read",
+      "covered": true
+    },
+    {
+      "source": "notifications.ts",
+      "contract": "GET /api/v1/notifications",
+      "implementation": "GET /api/v1/notifications",
+      "covered": true
+    },
+    {
+      "source": "vaults.ts",
+      "contract": "POST /api/v1/vaults/:vaultId/transfer",
+      "implementation": "POST /api/v1/vaults/{vaultId}/transfer",
+      "covered": true
+    },
+    {
+      "source": "keys.ts",
+      "contract": "POST /api/v1/keys/setup",
+      "implementation": "POST /api/v1/keys/setup",
+      "covered": true
+    },
+    {
+      "source": "invitations.ts",
+      "contract": "GET /api/v1/invitations/by-token/:token",
+      "implementation": "GET /api/v1/invitations/by-token/{token}",
+      "covered": true
+    },
+    {
+      "source": "auth.ts",
+      "contract": "POST /api/v1/auth/resend-verification",
+      "implementation": "POST /api/v1/auth/resend-verification",
+      "covered": true
+    },
+    {
+      "source": "auth.ts",
+      "contract": "POST /api/v1/auth/register",
+      "implementation": "POST /api/v1/auth/register",
+      "covered": true
+    },
+    {
+      "source": "auth.ts",
+      "contract": "POST /api/v1/auth/prelogin",
+      "implementation": "POST /api/v1/auth/prelogin",
+      "covered": true
+    },
+    {
+      "source": "admin.ts",
+      "contract": "POST /api/v1/audit/export",
+      "implementation": "POST /api/v1/audit/export",
+      "covered": true
+    },
+    {
+      "source": "admin.ts",
+      "contract": "GET /api/v1/audit",
+      "implementation": "GET /api/v1/audit",
+      "covered": true
+    },
+    {
+      "source": "admin.ts",
+      "contract": "PATCH /api/v1/admin/users/:id",
+      "implementation": "PATCH /api/v1/admin/users/{id}",
+      "covered": true
+    },
+    {
+      "source": "admin.ts",
+      "contract": "GET /api/v1/admin/users",
+      "implementation": "GET /api/v1/admin/users",
+      "covered": true
+    },
+    {
+      "source": "admin.ts",
+      "contract": "GET /api/v1/admin/overview",
+      "implementation": "GET /api/v1/admin/overview",
+      "covered": true
+    },
+    {
+      "source": "admin.ts",
+      "contract": "PUT /api/v1/storage/retention",
+      "implementation": "PUT /api/v1/storage/retention",
+      "covered": true
+    },
+    {
+      "source": "admin.ts",
+      "contract": "GET /api/v1/storage/usage",
+      "implementation": "GET /api/v1/storage/usage",
+      "covered": true
+    },
+    {
+      "source": "admin.ts",
+      "contract": "GET /api/v1/team/invitations",
+      "implementation": "GET /api/v1/team/invitations",
+      "covered": true
+    },
+    {
+      "source": "admin.ts",
+      "contract": "GET /api/v1/team/members",
+      "implementation": "GET /api/v1/team/members",
+      "covered": true
+    },
+    {
+      "source": "account.ts",
+      "contract": "DELETE /api/v1/me",
+      "implementation": "DELETE /api/v1/me",
+      "covered": true
+    },
+    {
+      "source": "account.ts",
+      "contract": "POST /api/v1/keys/reset",
+      "implementation": "POST /api/v1/keys/reset",
+      "covered": true
+    },
+    {
+      "source": "account.ts",
+      "contract": "POST /api/v1/keys/recovery-kit",
+      "implementation": "POST /api/v1/keys/recovery-kit",
+      "covered": true
+    },
+    {
+      "source": "account.ts",
+      "contract": "POST /api/v1/keys/rotate",
+      "implementation": "POST /api/v1/keys/rotate",
+      "covered": true
+    },
+    {
+      "source": "account.ts",
+      "contract": "GET /api/v1/keys/me/wrapped",
+      "implementation": "GET /api/v1/keys/me/wrapped",
+      "covered": true
+    },
+    {
+      "source": "account.ts",
+      "contract": "GET /api/v1/keys/history",
+      "implementation": "GET /api/v1/keys/history",
+      "covered": true
+    },
+    {
+      "source": "account.ts",
+      "contract": "DELETE /api/v1/sessions",
+      "implementation": "DELETE /api/v1/sessions",
+      "covered": true
+    },
+    {
+      "source": "account.ts",
+      "contract": "DELETE /api/v1/sessions/:id",
+      "implementation": "DELETE /api/v1/sessions/{id}",
+      "covered": true
+    },
+    {
+      "source": "account.ts",
+      "contract": "GET /api/v1/sessions",
+      "implementation": "GET /api/v1/sessions",
+      "covered": true
+    },
+    {
+      "source": "account.ts",
+      "contract": "GET /api/v1/security/overview",
+      "implementation": "GET /api/v1/security/overview",
+      "covered": true
+    },
+    {
+      "source": "account.ts",
+      "contract": "PUT /api/v1/security/idle-lock",
+      "implementation": "PUT /api/v1/security/idle-lock",
+      "covered": true
+    },
+    {
+      "source": "auth.ts",
+      "contract": "POST /api/v1/auth/verify-email",
+      "implementation": "POST /api/v1/auth/verify-email",
+      "covered": true
+    },
+    {
+      "source": "invitations.ts",
+      "contract": "POST /api/v1/invitations/by-token/:token/accept",
+      "implementation": "POST /api/v1/invitations/by-token/{token}/accept",
+      "covered": true
+    },
+    {
+      "source": "auth.ts",
+      "contract": "POST /api/v1/auth/login",
+      "implementation": "POST /api/v1/auth/login",
+      "covered": true
+    },
+    {
+      "source": "auth.ts",
+      "contract": "POST /api/v1/auth/login/webauthn/options",
+      "implementation": "POST /api/v1/auth/login/webauthn/options",
+      "covered": true
+    },
+    {
+      "source": "files.ts",
+      "contract": "GET /api/v1/files/:fileId/versions/:versionId/download",
+      "implementation": "GET /api/v1/files/{fileId}/versions/{versionId}/download",
+      "covered": true
+    },
+    {
+      "source": "files.ts",
+      "contract": "GET /api/v1/files/:fileId/versions",
+      "implementation": "GET /api/v1/files/{fileId}/versions",
+      "covered": true
+    },
+    {
+      "source": "files.ts",
+      "contract": "GET /api/v1/files/:fileId",
+      "implementation": "GET /api/v1/files/{fileId}",
+      "covered": true
+    },
+    {
+      "source": "files.ts",
+      "contract": "DELETE /api/v1/uploads/:versionId",
+      "implementation": "DELETE /api/v1/uploads/{versionId}",
+      "covered": true
+    },
+    {
+      "source": "files.ts",
+      "contract": "POST /api/v1/uploads/:versionId/commit",
+      "implementation": "POST /api/v1/uploads/{versionId}/commit",
+      "covered": true
+    },
+    {
+      "source": "files.ts",
+      "contract": "POST /api/v1/uploads/:versionId/urls",
+      "implementation": "POST /api/v1/uploads/{versionId}/urls",
+      "covered": true
+    },
+    {
+      "source": "files.ts",
+      "contract": "POST /api/v1/vaults/:vaultId/uploads",
+      "implementation": "POST /api/v1/vaults/{vaultId}/uploads",
+      "covered": true
+    },
+    {
+      "source": "files.ts",
+      "contract": "GET /api/v1/vaults/:vaultId/files",
+      "implementation": "GET /api/v1/vaults/{vaultId}/files",
+      "covered": true
+    },
+    {
+      "source": "fileActions.ts",
+      "contract": "DELETE /api/v1/files/:fileId/favorite",
+      "implementation": "DELETE /api/v1/files/{fileId}/favorite",
+      "covered": true
+    },
+    {
+      "source": "fileActions.ts",
+      "contract": "PUT /api/v1/files/:fileId/favorite",
+      "implementation": "PUT /api/v1/files/{fileId}/favorite",
+      "covered": true
+    },
+    {
+      "source": "fileActions.ts",
+      "contract": "DELETE /api/v1/files/:fileId/purge",
+      "implementation": "DELETE /api/v1/files/{fileId}/purge",
+      "covered": true
+    },
+    {
+      "source": "fileActions.ts",
+      "contract": "POST /api/v1/files/:fileId/restore",
+      "implementation": "POST /api/v1/files/{fileId}/restore",
+      "covered": true
+    },
+    {
+      "source": "fileActions.ts",
+      "contract": "DELETE /api/v1/files/:fileId",
+      "implementation": "DELETE /api/v1/files/{fileId}",
+      "covered": true
+    },
+    {
+      "source": "fileActions.ts",
+      "contract": "POST /api/v1/files/:fileId/move",
+      "implementation": "POST /api/v1/files/{fileId}/move",
+      "covered": true
+    },
+    {
+      "source": "fileActions.ts",
+      "contract": "PATCH /api/v1/files/:fileId",
+      "implementation": "PATCH /api/v1/files/{fileId}",
+      "covered": true
+    },
+    {
+      "source": "auth.ts",
+      "contract": "POST /api/v1/auth/recovery/complete",
+      "implementation": "POST /api/v1/auth/recovery/complete",
+      "covered": true
+    },
+    {
+      "source": "auth.ts",
+      "contract": "POST /api/v1/auth/recovery/verify",
+      "implementation": "POST /api/v1/auth/recovery/verify",
+      "covered": true
+    },
+    {
+      "source": "auth.ts",
+      "contract": "POST /api/v1/auth/recovery/start",
+      "implementation": "POST /api/v1/auth/recovery/start",
+      "covered": true
+    },
+    {
+      "source": "auth.ts",
+      "contract": "POST /api/v1/auth/step-up/webauthn/options",
+      "implementation": "POST /api/v1/auth/step-up/webauthn/options",
+      "covered": true
+    },
+    {
+      "source": "auth.ts",
+      "contract": "POST /api/v1/auth/step-up",
+      "implementation": "POST /api/v1/auth/step-up",
+      "covered": true
+    },
+    {
+      "source": "auth.ts",
+      "contract": "POST /api/v1/auth/logout",
+      "implementation": "POST /api/v1/auth/logout",
+      "covered": true
+    },
+    {
+      "source": "auth.ts",
+      "contract": "POST /api/v1/auth/refresh",
+      "implementation": "POST /api/v1/auth/refresh",
+      "covered": true
+    },
+    {
+      "source": "auth.ts",
+      "contract": "POST /api/v1/auth/login/webauthn",
+      "implementation": "POST /api/v1/auth/login/webauthn",
+      "covered": true
+    },
+    {
+      "source": "auth.ts",
+      "contract": "POST /api/v1/auth/login/mfa",
+      "implementation": "POST /api/v1/auth/login/mfa",
+      "covered": true
+    },
+    {
+      "source": "vaults.ts",
+      "contract": "DELETE /api/v1/vaults/:vaultId",
+      "implementation": "DELETE /api/v1/vaults/{vaultId}",
+      "covered": true
+    }
+  ],
+  "additions": [
+    "GET /api/v1/audit/anchors",
+    "GET /api/v1/avatars/{id}",
+    "GET /health/live",
+    "GET /health/ready"
+  ]
+}

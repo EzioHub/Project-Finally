@@ -1,0 +1,95 @@
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-20);
+}
+
+.add {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.add > :first-child {
+  flex: 1;
+}
+
+.add > button {
+  margin-top: 25px;
+}
+
+.people {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: -6px;
+}
+
+.person {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  background: var(--raised);
+  border-radius: var(--radius-control);
+}
+
+.who {
+  flex: 1;
+  min-width: 0;
+}
+
+.who p {
+  font: var(--type-body-sm);
+}
+
+.who span {
+  font: var(--type-data-sm);
+  color: var(--faint);
+}
+
+.who .pending {
+  color: var(--warn);
+}
+
+.remove {
+  width: 24px;
+  height: 24px;
+  color: var(--faint);
+  font-size: 1.1rem;
+}
+
+.remove:hover {
+  color: var(--danger);
+}
+
+.hint {
+  margin-top: -8px;
+  font: var(--type-micro);
+  color: var(--faint);
+}
+
+.hint a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.linkRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: -6px;
+  padding: 12px 14px;
+  background: var(--code-bg);
+  border-radius: var(--radius-control);
+  font: var(--type-micro);
+  color: var(--muted);
+}
+
+.busy {
+  margin-right: auto;
+  font: var(--type-data-sm);
+  color: var(--accent);
+}

@@ -1,0 +1,44 @@
+.wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-8);
+}
+
+.toggle {
+  position: relative;
+  width: 36px;
+  height: 20px;
+  flex: none;
+  border-radius: var(--radius-pill);
+  background: var(--brass-line);
+  transition: background-color 0.15s var(--ease);
+}
+
+.knob {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.28);
+  transition: transform 0.15s var(--ease);
+}
+
+.on {
+  background: var(--accent);
+}
+
+.on .knob {
+  transform: translateX(16px);
+  background: #ffffff;
+}
+
+.toggle:disabled {
+  opacity: 0.6;
+}
+
+.lock {
+  color: var(--faint);
+}

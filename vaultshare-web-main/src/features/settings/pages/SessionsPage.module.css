@@ -1,0 +1,28 @@
+.dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.on {
+  background: var(--accent);
+}
+
+.new {
+  background: var(--warn);
+}
+
+.idle {
+  background: var(--faint);
+}
+
+.policyCards {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (max-width: 560px) {
+  .policyCards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

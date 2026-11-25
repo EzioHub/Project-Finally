@@ -1,0 +1,73 @@
+.shell {
+  display: grid;
+  grid-template-columns: var(--rail-w) minmax(0, 1fr);
+  width: 100%;
+  max-width: 100%;
+  min-height: 100vh;
+  overflow-x: clip;
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow-x: clip;
+}
+
+.main {
+  flex: 1;
+  min-width: 0;
+  outline: none;
+}
+
+.content {
+  width: 100%;
+  min-width: 0;
+  max-width: calc(var(--content-max) + 2 * var(--s-40));
+  padding: 0 var(--s-40) var(--s-64);
+}
+
+.skip {
+  position: absolute;
+  left: -9999px;
+  top: 8px;
+  z-index: 200;
+  padding: 8px 12px;
+  background: var(--accent);
+  color: var(--on-accent);
+  border-radius: var(--radius-control);
+}
+
+.skip:focus {
+  left: 8px;
+}
+
+.scrim {
+  display: none;
+}
+
+/* tablet and phone: the rail becomes a drawer */
+@media (max-width: 1023px) {
+  .shell {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .scrim {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    background: var(--scrim);
+  }
+
+  .content {
+    padding: 0 var(--s-24) var(--s-48);
+  }
+}
+
+/* phone: leave room for the tab bar */
+@media (max-width: 639px) {
+  .content {
+    padding: 0 var(--s-16) calc(var(--tabbar-h) + var(--s-32) + env(safe-area-inset-bottom));
+  }
+}

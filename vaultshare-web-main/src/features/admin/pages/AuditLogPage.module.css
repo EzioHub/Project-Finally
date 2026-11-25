@@ -1,0 +1,273 @@
+.filters {
+  display: flex;
+  gap: 10px;
+  padding: 18px 0 14px;
+}
+
+.table {
+  position: relative;
+  margin-top: 6px;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-panel);
+  box-shadow: var(--surface-shadow);
+  overflow-x: auto;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 52px 124px minmax(150px, 1fr) minmax(150px, 1fr) minmax(160px, 1.2fr) 156px;
+  align-items: center;
+  gap: 14px;
+  min-height: 52px;
+  padding: 0 16px;
+  border-bottom: 1px solid var(--rule-soft);
+  font: var(--type-body-sm);
+}
+
+.row:last-child {
+  border-bottom: 0;
+}
+
+.head {
+  min-height: 42px;
+  background: var(--table-head-bg);
+  font: var(--type-label);
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+  color: var(--faint);
+  border-bottom-color: var(--rule);
+}
+
+.verified,
+.severed,
+.unverified {
+  animation: rowCheck 520ms var(--ease-machined) both;
+  animation-delay: var(--wave, 0ms);
+}
+
+@keyframes rowCheck {
+  from {
+    box-shadow: inset 0 0 0 transparent;
+  }
+  35% {
+    box-shadow: inset 3px 0 0 var(--accent);
+    background: color-mix(in srgb, var(--accent) 8%, transparent);
+  }
+  to {
+    box-shadow: inset 0 0 0 transparent;
+    background: transparent;
+  }
+}
+
+.verified .link {
+  color: var(--accent);
+  animation: linkOn 420ms var(--spring) both;
+  animation-delay: var(--wave, 0ms);
+}
+
+@keyframes linkOn {
+  from {
+    opacity: 0.2;
+    transform: translateX(-3px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.severed {
+  animation-name: rowSever;
+  background: color-mix(in srgb, var(--danger) 12%, transparent);
+  box-shadow: inset 3px 0 0 var(--danger);
+}
+
+@keyframes rowSever {
+  0% {
+    background: transparent;
+    box-shadow: inset 0 0 0 var(--danger);
+  }
+  40% {
+    background: color-mix(in srgb, var(--danger) 24%, transparent);
+  }
+  100% {
+    background: color-mix(in srgb, var(--danger) 12%, transparent);
+    box-shadow: inset 3px 0 0 var(--danger);
+  }
+}
+
+.severed .link,
+.severed .own {
+  color: var(--danger);
+}
+
+.severed .own {
+  text-decoration: line-through;
+  text-decoration-thickness: 1.5px;
+}
+
+.unverified {
+  animation-name: rowDim;
+  opacity: 0.5;
+}
+
+@keyframes rowDim {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0.5;
+  }
+}
+
+.unverified .link {
+  color: var(--faint);
+}
+
+.mono {
+  font: var(--type-data-sm);
+  color: var(--faint);
+}
+
+.event {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.event code {
+  font: var(--type-data-sm);
+  color: var(--text);
+}
+
+.dot {
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+
+.fine {
+  background: var(--accent);
+}
+
+.change {
+  background: var(--brass);
+}
+
+.bad {
+  background: var(--danger);
+}
+
+.actor {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  color: var(--muted);
+}
+
+.system {
+  display: inline-flex;
+  justify-content: center;
+  width: 24px;
+  color: var(--faint);
+}
+
+.resource {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--muted);
+}
+
+.hash {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  font: var(--type-data-sm);
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.prev {
+  color: var(--faint);
+}
+
+.link {
+  display: inline-block;
+  color: var(--brass);
+}
+
+.own {
+  color: var(--accent);
+}
+
+.pager {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 16px 0;
+  font: var(--type-data-sm);
+  color: var(--faint);
+}
+
+.note {
+  font: var(--type-data-sm);
+  color: var(--faint);
+}
+
+.tamper {
+  margin-top: 16px;
+  max-width: 560px;
+}
+
+@media (max-width: 1279px) {
+  .row {
+    grid-template-columns:
+      44px 104px minmax(120px, 1fr) minmax(120px, 1fr) minmax(120px, 1.2fr)
+      142px;
+    gap: 10px;
+  }
+}
+
+@media (max-width: 639px) {
+  .table {
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+  }
+
+  .filters {
+    flex-wrap: wrap;
+  }
+
+  .filters > * {
+    flex: 1 1 100%;
+  }
+
+  .table .row {
+    padding-left: 10px;
+    padding-right: 0;
+  }
+
+  .table .row > :first-child {
+    flex: 0 0 auto;
+  }
+
+  .event {
+    flex: 1 1 100%;
+    order: 1;
+  }
+
+  .actor,
+  .resource {
+    order: 2;
+  }
+
+  .hash {
+    order: 3;
+  }
+}

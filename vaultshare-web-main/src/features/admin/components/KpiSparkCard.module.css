@@ -1,0 +1,134 @@
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  padding: 18px 20px 0;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-card);
+  box-shadow: var(--surface-shadow);
+  overflow: hidden;
+  transition:
+    transform var(--dur-panel) var(--spring),
+    border-color var(--dur-small) var(--ease);
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  border-color: var(--brass-line);
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+}
+
+.icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  background: var(--raised);
+  border: 1px solid var(--rule-soft);
+  color: var(--muted);
+  flex: none;
+}
+
+.label {
+  font: var(--type-body-sm);
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.value {
+  font-family: var(--font-sans);
+  font-size: 1.95rem;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.028em;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+}
+
+.sub {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font: var(--type-micro);
+  font-size: 0.78rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.35;
+  min-height: 1.25rem;
+}
+
+.subText {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.trend {
+  flex: none;
+  font-weight: 700;
+}
+
+.spark {
+  display: block;
+  width: calc(100% + 40px);
+  height: 34px;
+  margin: 4px -20px 0;
+}
+
+/* semantic sparkline & trend tones */
+.accent .sub,
+.accent .spark {
+  color: var(--accent);
+}
+
+.brass .sub,
+.brass .spark {
+  color: var(--chart-2);
+}
+
+.warn .sub,
+.warn .spark,
+.warn .value {
+  color: var(--warn);
+}
+
+.danger .sub,
+.danger .spark,
+.danger .value {
+  color: var(--danger);
+}
+
+.neutral .sub,
+.neutral .spark {
+  color: var(--faint);
+}
+
+@media (max-width: 639px) {
+  .card {
+    padding: 14px 14px 0;
+  }
+
+  .value {
+    font-size: 1.95rem;
+  }
+
+  .spark {
+    width: calc(100% + 28px);
+    margin: 4px -14px 0;
+  }
+}

@@ -1,0 +1,10 @@
+.detail {
+  margin: 0 0 var(--s-24);
+  padding: 12px 14px;
+  background: var(--code-bg);
+  border: 1px solid var(--rule-soft);
+  border-radius: var(--radius-control);
+  font: var(--type-data);
+  color: var(--danger);
+  white-space: pre-wrap;
+}

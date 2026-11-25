@@ -1,0 +1,110 @@
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 700px) minmax(280px, 1fr);
+  gap: 28px;
+  padding-top: 12px;
+}
+
+.preview {
+  min-width: 0;
+}
+
+.decrypting {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  height: 560px;
+  padding: 56px;
+  border-top: 3px solid var(--accent-line);
+  background: var(--raised);
+  border-radius: 2px;
+}
+
+.decrypting p {
+  margin-top: auto;
+  font: var(--type-data-sm);
+  color: var(--faint);
+}
+
+.withheld {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 420px;
+  padding: 0 32px;
+  border: 1px dashed var(--danger);
+  border-radius: var(--radius-card);
+}
+
+.caption {
+  margin-top: 10px;
+  text-align: right;
+  font: var(--type-data-sm);
+  color: var(--faint);
+}
+
+.side {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.cells {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  word-break: break-all;
+}
+
+.people {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.person {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.who {
+  flex: 1;
+  min-width: 0;
+}
+
+.who p {
+  font: var(--type-body-sm);
+}
+
+.who span {
+  font: var(--type-data-sm);
+  color: var(--faint);
+}
+
+.activity {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font: var(--type-micro);
+  color: var(--muted);
+}
+
+.activity li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.activity time {
+  flex-shrink: 0;
+  font: var(--type-data-sm);
+  color: var(--faint);
+}
+
+@media (max-width: 1100px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

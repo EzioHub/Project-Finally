@@ -1,0 +1,53 @@
+.sigil {
+  flex: none;
+  display: block;
+  color: var(--text);
+}
+
+.rim {
+  fill: var(--code-bg);
+  stroke: var(--brass-line);
+  stroke-width: 1.1;
+}
+
+.track {
+  fill: none;
+  stroke: var(--rule-soft);
+  stroke-width: 0.6;
+}
+
+.tick {
+  stroke: var(--muted);
+  stroke-width: 1.5;
+  stroke-linecap: butt;
+}
+
+.hot {
+  stroke: var(--brass);
+}
+
+.plate {
+  fill: var(--accent-soft);
+  stroke: var(--accent);
+  stroke-width: 1.15;
+  stroke-linejoin: miter;
+}
+
+.core {
+  fill: var(--bg);
+  stroke: var(--brass);
+  stroke-width: 1.15;
+}
+
+.notch {
+  stroke: var(--accent);
+  stroke-width: 1.6;
+}
+
+.small .track {
+  display: none;
+}
+
+.small .tick {
+  stroke-width: 2.4;
+}

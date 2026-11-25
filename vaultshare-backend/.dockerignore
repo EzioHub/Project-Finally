@@ -1,0 +1,9 @@
+**/bin
+**/obj
+**/TestResults
+tests
+secrets
+anchors
+output
+.env
+**/appsettings.Local.json

@@ -1,0 +1,95 @@
+.stage {
+  position: relative;
+  width: min(100%, 440px);
+  aspect-ratio: 1 / 1;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  user-select: none;
+}
+
+.interactive {
+  pointer-events: auto;
+  cursor: grab;
+  touch-action: pan-y;
+}
+
+.interactive:active,
+.canvasHost[data-dragging='true'] {
+  cursor: grabbing;
+}
+
+.sm {
+  width: min(100%, 168px);
+  max-width: 168px;
+}
+
+.md {
+  width: min(100%, 300px);
+  max-width: 300px;
+}
+
+.lg {
+  width: min(100%, 420px);
+  max-width: 420px;
+}
+
+.canvasHost {
+  width: 100%;
+  height: 100%;
+}
+
+.canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.fallback {
+  width: 90%;
+  height: 90%;
+  display: block;
+}
+
+.fbFloat {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: vaultFloat 4.2s ease-in-out infinite;
+}
+
+.fbWheel {
+  transform-origin: 160px 150px;
+  animation: vaultDial 9s ease-in-out infinite;
+}
+
+.mode_deriving .fbWheel {
+  animation-duration: 1.8s;
+  animation-timing-function: linear;
+}
+
+@keyframes vaultFloat {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes vaultDial {
+  0% {
+    transform: rotate(0deg);
+  }
+  45% {
+    transform: rotate(120deg);
+  }
+  55% {
+    transform: rotate(120deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}

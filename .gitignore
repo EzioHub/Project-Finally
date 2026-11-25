@@ -1,0 +1,40 @@
+# Tooling, build outputs, and dependencies
+.tools/
+**/bin/
+**/obj/
+**/node_modules/
+**/dist/
+**/coverage/
+**/TestResults/
+**/playwright-report/
+**/test-results/
+deploy/
+_backup_*/
+**/App_Data/
+
+# Local secrets, certificates, and environment overrides
+vaultshare-backend/secrets/
+vaultshare-backend/anchors/
+vaultshare-backend/output/
+vaultshare-backend/.env
+vaultshare-backend/src/VaultShare.Api/appsettings.Local.json
+vaultshare-backend/src/VaultShare.Api/appsettings.Production.json
+vaultshare-web-main/.env.local
+vaultshare-web-main/.env.*.local
+
+# Archives, scratch files, local documents, and raster images
+*.zip
+*.pdf
+*.docx
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.webp
+*.bmp
+*.ico
+*.log
+prompot.txt
+VaultShare - System Architecture Proposal.md
+.DS_Store
+Thumbs.db

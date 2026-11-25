@@ -1,0 +1,77 @@
+/*
+  twelve numbered plates, stamped in order. they get weight on purpose:
+  losing them (and the password) is the one loss nobody can undo.
+*/
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  counter-reset: plate;
+}
+
+.cell {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 44px;
+  padding: 0 12px;
+  background: var(--code-bg);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-control);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03);
+  animation: plateIn 420ms var(--ease-machined) both;
+  animation-delay: calc(var(--i, 0) * 45ms);
+}
+
+/* two tiny rivets per plate, the only ornament on the screen */
+.cell::before,
+.cell::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 3px;
+  height: 3px;
+  margin-top: -1.5px;
+  border-radius: 50%;
+  background: var(--rule);
+}
+
+.cell::before {
+  left: 4px;
+}
+
+.cell::after {
+  right: 4px;
+}
+
+@keyframes plateIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.num {
+  font: var(--type-data-sm);
+  font-variant-numeric: tabular-nums;
+  color: var(--warn);
+}
+
+.word {
+  font: var(--type-data);
+  font-size: 0.84375rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--text);
+}
+
+@media (max-width: 639px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

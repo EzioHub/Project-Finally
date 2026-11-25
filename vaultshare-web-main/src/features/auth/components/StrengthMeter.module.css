@@ -1,0 +1,116 @@
+.box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-24);
+  padding: 12px 14px;
+  background: var(--raised);
+  border: 1px solid var(--rule-soft);
+  border-radius: var(--radius-control);
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.label {
+  font: var(--type-label);
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+  color: var(--faint);
+}
+
+.value {
+  font: var(--type-data);
+}
+
+.hint {
+  font: var(--type-micro);
+  color: var(--muted);
+}
+
+.gauge {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 200px;
+}
+
+/* an instrument scale: ten-bit graduations cut into the track, the needle is the fill edge */
+.track {
+  position: relative;
+  height: 6px;
+  background: var(--rule);
+  border-radius: 1px;
+  overflow: hidden;
+}
+
+/* graduations sit above the fill, so scaling the fill never squeezes the scale */
+.track::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0 calc(10% - 1px),
+    var(--raised) calc(10% - 1px) 10%
+  );
+}
+
+.fill {
+  position: absolute;
+  inset: 0;
+  transform: scaleX(var(--fill, 0));
+  transform-origin: left center;
+  transition:
+    transform var(--dur-panel) var(--spring),
+    background-color var(--dur-small) var(--ease);
+}
+
+.scale {
+  display: flex;
+  justify-content: space-between;
+  font: var(--type-data-sm);
+  font-size: 0.5625rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--faint);
+}
+
+.ok {
+  color: var(--accent);
+  background-color: transparent;
+}
+
+.warn {
+  color: var(--warn);
+}
+
+.bad {
+  color: var(--danger);
+}
+
+.fill.ok {
+  background: var(--accent);
+}
+
+.fill.warn {
+  background: var(--warn);
+}
+
+.fill.bad {
+  background: var(--danger);
+}
+
+@media (max-width: 639px) {
+  .gauge {
+    width: 96px;
+  }
+
+  .scale span:nth-child(2) {
+    display: none;
+  }
+}

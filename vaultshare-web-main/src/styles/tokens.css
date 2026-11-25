@@ -1,0 +1,211 @@
+/*
+  VaultShare Enterprise Design System.
+  True Neutral Carbon Dark (#09090b / #111114) & Crisp Alabaster Light (#f7f8fa / #ffffff).
+  Color is reserved strictly for semantic signals (verified/growth, warning, danger, charts).
+*/
+
+:root {
+  /* light palette primitives — pure neutral slate/alabaster */
+  --ink-primary: #09090b;
+  --ink-body: #27272a;
+  --ink-muted: #52525b;
+  --ink-faint: #71717a;
+  --surface-paper: #f7f8fa;
+  --surface-white: #ffffff;
+  --surface-vellum: #f1f2f5;
+  --rule-default: #e2e4e9;
+  --rule-soft-light: #eceef2;
+  --accent-pine: #16a34a;
+  --accent-pine-soft: rgba(22, 163, 74, 0.09);
+  --accent-pine-line: rgba(22, 163, 74, 0.28);
+  --signal-warn: #d97706;
+  --signal-warn-soft: rgba(217, 119, 6, 0.1);
+  --signal-danger: #dc2626;
+  --signal-danger-soft: rgba(220, 38, 38, 0.09);
+
+  /* dark palette primitives — true neutral carbon black (0% green tint) */
+  --dark-canvas: #09090b;
+  --dark-surface: #111114;
+  --dark-raised: #18181c;
+  --dark-elevated: #222227;
+  --dark-rule: #232329;
+  --dark-text: #fafafa;
+  --dark-muted: #a1a1aa;
+  --dark-faint: #71717a;
+  --dark-accent: #22c55e;
+  --dark-accent-soft: rgba(34, 197, 94, 0.1);
+  --dark-accent-line: rgba(34, 197, 94, 0.3);
+  --dark-warn: #f59e0b;
+  --dark-danger: #ef4444;
+
+  /* runtime semantic tokens — true dark mode default */
+  --bg: var(--dark-canvas);
+  --surface: var(--dark-surface);
+  --raised: var(--dark-raised);
+  --elevated: var(--dark-elevated);
+  --rail-bg: #0c0c0f;
+  --topbar-bg: rgba(9, 9, 11, 0.88);
+  --aside-bg: #09090b;
+  --input-bg: #131316;
+  --table-head-bg: #0e0e11;
+  --code-bg: #0d0d10;
+  --grid-line: rgba(255, 255, 255, 0.03);
+  --bg-glow-1: rgba(255, 255, 255, 0.03);
+  --bg-glow-2: rgba(255, 255, 255, 0.015);
+  --rule: var(--dark-rule);
+  --rule-soft: #1b1b20;
+  --text: var(--dark-text);
+  --muted: var(--dark-muted);
+  --faint: var(--dark-faint);
+
+  /* primary interactive CTA & focus (clean neutral monochrome — zero color wash) */
+  --cta-bg: #fafafa;
+  --cta-hover: #e4e4e7;
+  --cta-text: #09090b;
+  --focus-ring: rgba(250, 250, 250, 0.14);
+  --focus-border: #71717a;
+
+  /* semantic positive/verified green — used strictly for verified states, active status & growth */
+  --accent: var(--dark-accent);
+  --accent-soft: var(--dark-accent-soft);
+  --accent-line: var(--dark-accent-line);
+  /* secondary neutral emphasis */
+  --brass: #d4d4d8;
+  --brass-soft: rgba(255, 255, 255, 0.06);
+  --brass-line: #32323a;
+  --on-accent: #052e16;
+  --warn: var(--dark-warn);
+  --warn-soft: rgba(245, 158, 11, 0.12);
+  --danger: var(--dark-danger);
+  --danger-soft: rgba(239, 68, 68, 0.12);
+
+  /* calibrated multi-series enterprise chart palette */
+  --chart-1: #22c55e;
+  --chart-2: #3b82f6;
+  --chart-3: #a855f7;
+  --chart-4: #f59e0b;
+  --chart-5: #71717a;
+
+  --scrim: rgba(0, 0, 0, 0.74);
+  --bevel-top: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  --surface-shadow: 0 12px 32px -22px rgba(0, 0, 0, 0.72);
+  --input-inset: none;
+
+  /* unified enterprise typography — Plus Jakarta Sans + JetBrains Mono */
+  --font-display: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
+  --font-sans: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
+
+  --type-hero: 600 clamp(2.35rem, 1.75rem + 2.2vw, 3.45rem) / 1.08 var(--font-sans);
+  --type-section: 600 clamp(1.65rem, 1.3rem + 1.1vw, 2.25rem) / 1.16 var(--font-sans);
+  --type-display1: 600 3rem / 1.1 var(--font-sans);
+  --type-display2: 600 2.1rem / 1.18 var(--font-sans);
+  --type-h1: 600 1.75rem / 1.22 var(--font-sans);
+  --type-h2: 600 1.1875rem / 1.38 var(--font-sans);
+  --type-h3: 600 1rem / 1.45 var(--font-sans);
+  --type-body-lg: 400 1.0625rem / 1.66 var(--font-sans);
+  --type-body: 400 0.9375rem / 1.58 var(--font-sans);
+  --type-body-sm: 400 0.875rem / 1.48 var(--font-sans);
+  --type-micro: 400 0.8125rem / 1.42 var(--font-sans);
+  --type-label: 600 0.6875rem / 1rem var(--font-sans);
+  --type-data: 400 0.78125rem / 1.25rem var(--font-mono);
+  --type-data-sm: 400 0.75rem / 1.15rem var(--font-mono);
+
+  --ls-display1: -0.028em;
+  --ls-display2: -0.024em;
+  --ls-h1: -0.024em;
+  --ls-h2: -0.016em;
+  --ls-h3: -0.01em;
+  --ls-label: 0.08em;
+  --ls-data: 0em;
+
+  /* spacing scale */
+  --s-4: 4px;
+  --s-8: 8px;
+  --s-12: 12px;
+  --s-16: 16px;
+  --s-20: 20px;
+  --s-24: 24px;
+  --s-32: 32px;
+  --s-40: 40px;
+  --s-48: 48px;
+  --s-64: 64px;
+  --s-96: 96px;
+
+  /* modern enterprise radii */
+  --radius-control: 8px;
+  --radius-card: 10px;
+  --radius-panel: 12px;
+  --radius-pill: 999px;
+
+  --shadow-overlay: 0 24px 64px -18px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(255, 255, 255, 0.06);
+
+  --rail-w: 256px;
+  --topbar-h: 62px;
+  --tabbar-h: 64px;
+  --content-max: 1180px;
+
+  /* smooth damped motion */
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+  --ease-machined: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-detent: cubic-bezier(0.3, 0, 0, 1);
+  --spring: linear(
+    0, 0.0063, 0.0247 1.1%, 0.0961 2.3%, 0.2045 3.6%, 0.3462 5.1%, 0.5034 6.9%,
+    0.6464 8.8%, 0.7546 10.6%, 0.8402 12.5%, 0.9026 14.5%, 0.9468 16.6%, 0.9757 19%,
+    0.9921 21.7%, 1.0004 25.1%, 1.0023 30.4%, 1.0006 41.2%, 1
+  );
+  --dur-press: 100ms;
+  --dur-small: 180ms;
+  --dur-panel: 280ms;
+  --dur-story: 520ms;
+
+  --c1-paper: #ffffff;
+  --c2-ink: #0f0f12;
+}
+
+.theme-light {
+  --bg: var(--surface-paper);
+  --surface: var(--surface-white);
+  --raised: var(--surface-vellum);
+  --elevated: #e4e6ec;
+  --rail-bg: #f1f2f5;
+  --topbar-bg: rgba(247, 248, 250, 0.92);
+  --aside-bg: #f7f8fa;
+  --input-bg: #ffffff;
+  --table-head-bg: #f3f4f7;
+  --code-bg: #f1f2f5;
+  --grid-line: rgba(9, 9, 11, 0.035);
+  --bg-glow-1: rgba(9, 9, 11, 0.02);
+  --bg-glow-2: rgba(9, 9, 11, 0.015);
+  --rule: var(--rule-default);
+  --rule-soft: var(--rule-soft-light);
+  --text: var(--ink-primary);
+  --muted: var(--ink-muted);
+  --faint: var(--ink-faint);
+  --cta-bg: #111114;
+  --cta-hover: #27272a;
+  --cta-text: #ffffff;
+  --focus-ring: rgba(9, 9, 11, 0.08);
+  --focus-border: #18181b;
+  --accent: var(--accent-pine);
+  --accent-soft: var(--accent-pine-soft);
+  --accent-line: var(--accent-pine-line);
+  --brass: #3f3f46;
+  --brass-soft: rgba(9, 9, 11, 0.05);
+  --brass-line: #d4d4d8;
+  --on-accent: #ffffff;
+  --warn: var(--signal-warn);
+  --warn-soft: var(--signal-warn-soft);
+  --danger: var(--signal-danger);
+  --danger-soft: var(--signal-danger-soft);
+  --chart-1: #16a34a;
+  --chart-2: #2563eb;
+  --chart-3: #7c3aed;
+  --chart-4: #d97706;
+  --chart-5: #71717a;
+  --scrim: rgba(9, 9, 11, 0.36);
+  --bevel-top: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  --surface-shadow: 0 6px 24px -16px rgba(9, 9, 11, 0.14);
+  --shadow-overlay: 0 20px 54px -18px rgba(9, 9, 11, 0.18), 0 0 0 1px rgba(9, 9, 11, 0.06);
+  --input-inset: none;
+}

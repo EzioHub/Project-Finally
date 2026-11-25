@@ -1,0 +1,94 @@
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 30px;
+  padding: 0 11px;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  font: var(--type-label);
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition:
+    background-color var(--dur-small) var(--ease),
+    border-color var(--dur-small) var(--ease),
+    color var(--dur-small) var(--ease);
+}
+
+.unlocked {
+  background: var(--surface);
+  border-color: var(--rule);
+  color: var(--text);
+}
+
+.unlocked .bolt {
+  color: var(--accent);
+}
+
+.locked {
+  background: var(--raised);
+  border-color: var(--rule);
+  color: var(--muted);
+}
+
+.soon {
+  background: var(--warn-soft);
+  border-color: var(--warn);
+  color: var(--warn);
+}
+
+.time {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+}
+
+.bolt {
+  flex: none;
+  overflow: visible;
+}
+
+.shackle {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.3;
+  transition: transform var(--dur-panel) var(--spring);
+}
+
+.unlocked .shackle,
+.soon .shackle {
+  transform: translate(1.6px, -1.8px) rotate(14deg);
+  transform-origin: 8.5px 5.5px;
+}
+
+.body {
+  fill: currentColor;
+}
+
+.pin {
+  fill: var(--bg);
+}
+
+@media (max-width: 639px) {
+  .pill {
+    padding: 0 8px;
+  }
+
+  .word {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+  }
+
+  .locked .word {
+    position: static;
+    width: auto;
+    height: auto;
+    clip: auto;
+  }
+}
