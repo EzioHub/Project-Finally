@@ -1,5 +1,7 @@
-# Tooling, build outputs, and dependencies
+# Tooling, build outputs, caches, and dependencies
 .tools/
+.vs/
+.idea/
 **/bin/
 **/obj/
 **/node_modules/
@@ -8,6 +10,10 @@
 **/TestResults/
 **/playwright-report/
 **/test-results/
+**/.vite/
+**/.tmp/
+**/.eslintcache
+**/*.tsbuildinfo
 deploy/
 _backup_*/
 **/App_Data/

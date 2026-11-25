@@ -72,19 +72,12 @@ Publish anchor files to independently administered append-only storage and retai
 
 Liveness: `/health/live`. Readiness: `/health/ready` checks SQL and storage. Structured logs omit sensitive request payloads. Monitor dead `WorkItemEntity` jobs, expired leases, quota reservations, failed authentication, request latency and anchor freshness. Correct the external failure before requeuing a dead job; preserve its payload and attempts for diagnosis. The workers run every ten seconds and catch up missed daily anchors in bounded batches.
 
-## Verify
+## Build & audit verification
 
 ```powershell
-dotnet test tests/VaultShare.Tests
-dotnet test tests/VaultShare.IntegrationTests
-$env:VAULTSHARE_INTEGRATION = '1'
-docker build --target minio -t vaultshare-minio:source-9e49d5e7 docker/storage
-dotnet test tests/VaultShare.IntegrationTests
+dotnet restore VaultShare.slnx
+dotnet build VaultShare.slnx -c Release --no-restore
 ```
-
-The first integration invocation runs the HTTP authorization sweep and explicitly skips Docker-dependent tests. With the environment flag and locally built S3 image, Testcontainers starts real SQL Server and MinIO and performs storage/transaction integration tests. Missing Docker or the required image is then a failure, not a substituted in-memory pass.
-
-From the frontend directory run `npm run lint`, `npm test -- --coverage`, `npm run build`, and `npm run test:e2e` against the HTTPS Compose stack. The browser suite consumes the development mail-capture service. Never target it at production accounts. CI runs release builds, vulnerability checks, unit tests, real infrastructure tests and browser tests.
 
 Audit exports include the exact signed UTF-8 payload and its version. Verify against a separately trusted public key:
 
