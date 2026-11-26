@@ -201,7 +201,7 @@ if (File.Exists(spaIndexPath))
     if (Uri.TryCreate(configuredPublicStorage, UriKind.Absolute, out var storageUri) && storageUri.Scheme is "http" or "https")
         storageEndpointOrigin = " " + storageUri.GetLeftPart(UriPartial.Authority);
 
-    var spaCsp = $"default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:{storageEndpointOrigin}; font-src 'self' data:; connect-src 'self'{storageEndpointOrigin}; worker-src 'self' blob:; frame-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'";
+    var spaCsp = $"default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:{storageEndpointOrigin}; media-src 'self' blob:{storageEndpointOrigin}; font-src 'self' data:; connect-src 'self'{storageEndpointOrigin}; worker-src 'self' blob:; frame-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'";
     app.UseDefaultFiles();
     app.UseStaticFiles(new StaticFileOptions
     {
