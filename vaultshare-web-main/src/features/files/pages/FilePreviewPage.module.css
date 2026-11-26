@@ -1,8 +1,15 @@
 .layout {
   display: grid;
   grid-template-columns: minmax(0, 700px) minmax(260px, 372px);
-  gap: 40px;
+  gap: 32px;
   padding-top: 12px;
+  min-width: 0;
+}
+
+.layout > section {
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
 }
 
 .decrypting {
@@ -43,6 +50,7 @@
   display: flex;
   flex-direction: column;
   gap: 20px;
+  min-width: 0;
 }
 
 .panel {

@@ -28,12 +28,80 @@ export function usePlaintext(fileId: string | undefined, versionId: string | und
   })
 }
 
-const TEXT_TYPES = ['application/json', 'text/markdown', 'text/csv', 'image/svg+xml']
+const TEXT_TYPES = new Set([
+  'application/json',
+  'application/xml',
+  'application/javascript',
+  'application/x-javascript',
+  'application/typescript',
+  'application/x-yaml',
+  'application/yaml',
+  'application/sql',
+  'application/x-sh',
+  'application/xhtml+xml',
+  'text/markdown',
+  'text/csv',
+  'text/tab-separated-values',
+  'image/svg+xml',
+])
 
-export function isTextLike(mimeType: string) {
-  return mimeType.startsWith('text/') || TEXT_TYPES.includes(mimeType)
+const TEXT_EXTS = new Set([
+  'txt',
+  'md',
+  'markdown',
+  'csv',
+  'tsv',
+  'json',
+  'xml',
+  'html',
+  'htm',
+  'css',
+  'scss',
+  'js',
+  'jsx',
+  'mjs',
+  'cjs',
+  'ts',
+  'tsx',
+  'py',
+  'cs',
+  'java',
+  'c',
+  'cpp',
+  'h',
+  'hpp',
+  'go',
+  'rs',
+  'php',
+  'rb',
+  'sh',
+  'bash',
+  'ps1',
+  'bat',
+  'cmd',
+  'sql',
+  'yml',
+  'yaml',
+  'toml',
+  'ini',
+  'env',
+  'log',
+  'cfg',
+  'conf',
+])
+
+export function fileExt(name = '') {
+  const dot = name.lastIndexOf('.')
+  return dot > 0 ? name.slice(dot + 1).toLowerCase() : ''
 }
 
-export function canPreview(mimeType: string) {
-  return mimeType.startsWith('image/') || mimeType === 'application/pdf' || isTextLike(mimeType)
+export function isTextLike(mimeType: string, name = '') {
+  const clean = mimeType.split(';')[0].trim().toLowerCase()
+  return clean.startsWith('text/') || TEXT_TYPES.has(clean) || TEXT_EXTS.has(fileExt(name))
+}
+
+// Every file type has a preview experience (inline viewer for media/docs/text/zip, or inspector card)
+export function canPreview(_mimeType?: string) {
+  void _mimeType
+  return true
 }

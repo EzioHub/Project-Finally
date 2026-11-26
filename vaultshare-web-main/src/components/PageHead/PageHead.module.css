@@ -3,38 +3,47 @@
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
-  gap: var(--s-24);
-  padding: 28px 0 20px;
+  gap: var(--s-20);
+  min-width: 0;
+  max-width: 100%;
+  padding: 24px 0 18px;
   border-bottom: 1px solid var(--rule);
 }
 
 .text {
+  flex: 1 1 0%;
   min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
 }
 
 .title {
   font: var(--type-h1);
-  font-size: clamp(1.6rem, 1.35rem + 0.7vw, 1.95rem);
-  font-weight: 600;
-  line-height: 1.18;
+  font-size: clamp(1.2rem, 1.05rem + 0.45vw, 1.5rem);
+  font-weight: 700;
+  line-height: 1.28;
   letter-spacing: var(--ls-h1);
   color: var(--text);
+  max-width: 100%;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .meta {
-  margin-top: 8px;
+  margin-top: 6px;
   font: var(--type-body-sm);
+  font-size: 0.875rem;
   font-variant-numeric: tabular-nums;
   color: var(--muted);
   white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 
 .actions {
   display: flex;
   flex-shrink: 0;
+  flex-wrap: wrap;
   gap: 10px;
   margin-bottom: 2px;
 }
@@ -47,24 +56,26 @@
   }
 
   .text {
+    flex: none;
     width: 100%;
   }
 
   .actions {
-    flex-wrap: wrap;
     flex-shrink: 1;
   }
 }
 
 @media (max-width: 639px) {
   .head {
-    padding: 24px 0 18px;
+    padding: 20px 0 16px;
   }
 
   .title {
-    font-size: 2rem;
+    font-size: 1.2rem;
+    line-height: 1.35;
     white-space: normal;
     overflow-wrap: anywhere;
+    word-break: break-word;
   }
 
   .actions {

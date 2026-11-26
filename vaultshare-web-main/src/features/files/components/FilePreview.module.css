@@ -1,15 +1,17 @@
 .frame {
   display: block;
   width: 100%;
+  max-width: 100%;
   height: 640px;
-  border: 0;
+  border: 1px solid var(--rule);
   border-top: 3px solid var(--accent);
-  border-radius: 2px;
-  background: #f7f6f2;
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  overflow: hidden;
 }
 
 .compact {
-  height: 560px;
+  height: 540px;
 }
 
 .pdf {
@@ -20,19 +22,117 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 40px;
+  padding: 32px;
+  background: var(--code-bg);
 }
 
 .image img {
   max-width: 100%;
   max-height: 100%;
   object-fit: contain;
+  border-radius: var(--radius-control);
+}
+
+.media {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: #0b0f17;
+}
+
+.video {
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  border-radius: var(--radius-control);
+  background: #000;
+}
+
+.audioCard,
+.binaryCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 40px 28px;
+  text-align: center;
+  background: var(--surface);
+}
+
+.audio {
+  width: 100%;
+  max-width: 440px;
+  margin-top: 8px;
+}
+
+.cardTitle {
+  max-width: 100%;
+  font: var(--type-h3);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cardSub {
+  font: var(--type-body-sm);
+  color: var(--muted);
+}
+
+.cardNote {
+  max-width: 420px;
+  font: var(--type-micro);
+  color: var(--faint);
+  line-height: 1.55;
 }
 
 .paper {
   overflow: auto;
-  padding: 48px 56px;
+  padding: 36px 40px;
+  background: #f7f6f2;
   color: #1b1d1a;
+}
+
+.tablePaper {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+}
+
+.tableMeta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  background: #eceae3;
+  border-bottom: 1px solid #dcdad3;
+  font: var(--type-data-sm);
+  color: #4f524c;
+  flex: none;
+}
+
+.tableScroll {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 0 8px 16px;
+}
+
+.truncNote {
+  margin-bottom: 14px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  background: #eceae3;
+  font: var(--type-data-sm);
+  color: #4f524c;
 }
 
 .text {
@@ -52,15 +152,77 @@
 
 .csv th,
 .csv td {
-  padding: 7px 10px;
+  padding: 8px 12px;
   border-bottom: 1px solid #dcdad3;
   text-align: left;
   white-space: nowrap;
 }
 
 .csv th {
+  position: sticky;
+  top: 0;
+  background: #f7f6f2;
   font-weight: 600;
-  letter-spacing: 0.5px;
+  letter-spacing: 0.4px;
   text-transform: uppercase;
   color: #5d615a;
+}
+
+.inspector {
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+}
+
+.inspectorHead {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 20px;
+  border-bottom: 1px solid var(--rule);
+  background: var(--code-bg);
+  min-width: 0;
+}
+
+.inspectorInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  flex: 1;
+}
+
+.zipList {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 8px 16px 16px;
+}
+
+.zipRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 9px 6px;
+  border-bottom: 1px solid var(--rule-soft);
+  font: var(--type-body-sm);
+}
+
+.zipRow:last-child {
+  border-bottom: 0;
+}
+
+.zipName {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text);
+}
+
+.zipSize {
+  flex: none;
+  font: var(--type-data-sm);
+  color: var(--muted);
 }

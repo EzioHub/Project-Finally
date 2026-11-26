@@ -17,16 +17,20 @@
   flex: 1;
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   min-width: 0;
   overflow: hidden;
   font: var(--type-body-sm);
-  font-size: 0.875rem;
+  font-size: 0.8125rem;
 }
 
 .crumb {
+  min-width: 0;
+  max-width: 220px;
   color: var(--muted);
   white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
   transition: color var(--dur-small) var(--ease);
 }
 
@@ -36,6 +40,7 @@ a.crumb:hover {
 
 .current {
   min-width: 0;
+  max-width: 100%;
   color: var(--text);
   font-weight: 600;
   white-space: nowrap;
