@@ -116,10 +116,10 @@ export default function AdminPage() {
   return (
     <>
       <PageHead
-        title="Admin command center"
+        title="Admin dashboard"
         meta={
           o
-            ? `${o.accounts.total} accounts  ·  ${o.sessions?.active ?? 0} active sessions  ·  ${o.vaults?.total ?? allVaults.length} vaults  ·  ${formatBytes(o.storage.usedBytes)} ciphertext`
+            ? `${o.accounts.total} accounts  ·  ${o.sessions?.active ?? 0} active sessions  ·  ${o.vaults?.total ?? allVaults.length} vaults  ·  ${formatBytes(o.storage.usedBytes)} stored`
             : ' '
         }
         actions={
@@ -128,27 +128,27 @@ export default function AdminPage() {
               Refresh
             </Button>
             <Button variant="ghost" icon="list" to="/audit">
-              Audit log
+              Activity log
             </Button>
           </div>
         }
       />
 
-      {/* governance boundary: full C4 observability without C1 plaintext */}
+      {/* privacy boundary: full operational visibility without ever seeing file contents */}
       <dl className={styles.boundary} aria-label="What this page can and cannot see">
         <div className={styles.sees}>
           <dt>
             <span className={styles.dotVisible} aria-hidden />
-            Visible to admin
+            What admins can see
           </dt>
-          <dd>Accounts · sessions · devices · vault metadata · ciphertext bytes · audit hash chain</dd>
+          <dd>Accounts · sessions · devices · vault stats · storage used · activity log</dd>
         </div>
         <div className={styles.blind}>
           <dt>
             <span className={styles.dotBlind} aria-hidden />
-            Zero-knowledge blind zone
+            Always private (encrypted)
           </dt>
-          <dd>File contents · filenames · passwords · private keys · recovery words</dd>
+          <dd>File contents · file names · passwords · recovery words</dd>
         </div>
       </dl>
 
@@ -170,7 +170,7 @@ export default function AdminPage() {
         return (
           <div className={styles.kpiGroups}>
             <section className={styles.kpiGroup}>
-              <h2 className={styles.groupTitle}>Identity &amp; Sessions</h2>
+              <h2 className={styles.groupTitle}>People &amp; sessions</h2>
               <div className={styles.kpiGrid}>
                 <KpiSparkCard
                   icon="users"
@@ -178,27 +178,27 @@ export default function AdminPage() {
                   value={o.accounts.total}
                   sub={
                     o.accounts.pendingKeys > 0
-                      ? `${o.accounts.active} active · ${o.accounts.pendingKeys} onboarding`
+                      ? `${o.accounts.active} active · ${o.accounts.pendingKeys} setting up`
                       : `${o.accounts.active} active · ${o.accounts.disabled} suspended`
                   }
                   series={totalOps}
-                  tone="accent"
+                  tone="brand"
                   trend={o.accounts.active > 0 ? 'up' : 'steady'}
                 />
                 <KpiSparkCard
                   icon="clock"
-                  label="Logged-in sessions"
+                  label="Active sessions"
                   value={activeSessions}
-                  sub={`${plural(sum(logins), 'sign-in')} (14d) · ${o.sessions?.uniqueLoggedInUsers ?? 0} live`}
+                  sub={`${plural(sum(logins), 'sign-in')} · ${o.sessions?.uniqueLoggedInUsers ?? 0} online`}
                   series={logins}
-                  tone="accent"
+                  tone="sky"
                   trend={sum(logins) > 0 ? 'up' : 'steady'}
                 />
                 <KpiSparkCard
                   icon="shield"
-                  label="MFA enrolment"
+                  label="2FA enabled"
                   value={`${mfaPct}%`}
-                  sub={`${o.security.mfaEnrolled} of ${o.accounts.total} accounts enrolled`}
+                  sub={`${o.security.mfaEnrolled} of ${o.accounts.total} protected`}
                   series={o.activity.map(() => mfaPct)}
                   tone={mfaPct === 100 ? 'accent' : 'warn'}
                   trend={mfaPct === 100 ? 'up' : 'alert'}
@@ -224,20 +224,20 @@ export default function AdminPage() {
             </section>
 
             <section className={styles.kpiGroup}>
-              <h2 className={styles.groupTitle}>Vaults, Sharing &amp; Integrity</h2>
+              <h2 className={styles.groupTitle}>Vaults, sharing &amp; security</h2>
               <div className={styles.kpiGrid}>
                 <KpiSparkCard
                   icon="folder"
-                  label="Vaults & encrypted files"
+                  label="Vaults & files"
                   value={o.vaults?.total ?? allVaults.length}
-                  sub={`${plural(o.vaults?.activeFiles ?? 0, 'file')} · ${plural(sum(uploads), 'upload')} (14d)`}
+                  sub={`${plural(o.vaults?.activeFiles ?? 0, 'file')} · ${plural(sum(uploads), 'upload')}`}
                   series={uploads}
-                  tone="accent"
+                  tone="violet"
                   trend={sum(uploads) > 0 ? 'up' : 'steady'}
                 />
                 <KpiSparkCard
                   icon="share"
-                  label="Active sharing"
+                  label="Active shares"
                   value={shareCount}
                   sub={`${o.vaults?.activeShares ?? 0} direct · ${plural(o.vaults?.activeLinks ?? 0, 'link')} · ${sum(shares)} new`}
                   series={shares}
@@ -246,12 +246,12 @@ export default function AdminPage() {
                 />
                 <KpiSparkCard
                   icon="key"
-                  label="Pending key exchange"
+                  label="Pending invites"
                   value={pendingCount}
                   sub={
                     o.security.pendingKeyExchanges[0]
                       ? `${o.security.pendingKeyExchanges[0].displayName} · ${o.security.pendingKeyExchanges[0].vaultName}`
-                      : 'No members awaiting keys'
+                      : 'No members waiting'
                   }
                   series={pendingCount > 0 ? [0, 1, pendingCount] : [0, 0, 0]}
                   tone={pendingCount > 0 ? 'warn' : 'neutral'}
@@ -259,14 +259,14 @@ export default function AdminPage() {
                 />
                 <KpiSparkCard
                   icon="list"
-                  label="Audit hash chain"
+                  label="Log integrity"
                   value={chain.isPending ? '…' : chain.data?.ok ? 'Verified' : 'Broken'}
                   sub={
                     chain.data?.ok
-                      ? `${chain.data.checked} SHA-256 links verified`
+                      ? `${chain.data.checked} entries verified`
                       : chain.data
-                        ? `First break at #${chain.data.brokenAt}`
-                        : 'Recomputing SHA-256 links…'
+                        ? `Issue at entry #${chain.data.brokenAt}`
+                        : 'Checking log entries…'
                   }
                   series={chain.data?.ok ? downloads.map((v, i) => v + i * 0.4 + 1) : [4, 4, 4, 1, 0]}
                   tone={chain.data ? (chain.data.ok ? 'accent' : 'danger') : 'neutral'}
@@ -279,49 +279,51 @@ export default function AdminPage() {
       })()}
 
       {o && (
-        <div className={styles.split}>
-          <section className={s.section}>
-            <SectionMark num="01">Activity telemetry · last 14 days</SectionMark>
-            <ActivityChart days={o.activity} />
-          </section>
-          <div className={styles.sideCol}>
+        <>
+          <div className={styles.split}>
             <section className={s.section}>
-              <SectionMark num="02">Ciphertext distribution</SectionMark>
+              <SectionMark num="01">Activity · last 14 days</SectionMark>
+              <ActivityChart days={o.activity} />
+            </section>
+            <section className={s.section}>
+              <SectionMark num="02">Storage by vault</SectionMark>
               <StorageDonut
                 vaults={allVaults}
                 usedBytes={o.storage.usedBytes}
                 quotaBytes={o.storage.quotaBytes}
               />
             </section>
-            <section className={s.section}>
-              <SectionMark num="03">Policy &amp; health</SectionMark>
-              <dl className={styles.policy}>
-                <div>
-                  <dt>Second factor</dt>
-                  <dd>{o.policy.mfaRequired ? 'required for everyone' : 'optional'}</dd>
-                </div>
-                <div>
-                  <dt>Idle lock default</dt>
-                  <dd>{o.policy.idleLockMinutes} minutes</dd>
-                </div>
-                <div>
-                  <dt>Trash retention</dt>
-                  <dd>{o.policy.trashRetentionDays} days</dd>
-                </div>
-                <div>
-                  <dt>Longest secure link</dt>
-                  <dd>{o.policy.linkMaxDays} days</dd>
-                </div>
-                <div>
-                  <dt>API · database · storage</dt>
-                  <dd className={s.ok}>
-                    {o.health.api} · {o.health.database} · {o.health.storage}
-                  </dd>
-                </div>
-              </dl>
-            </section>
           </div>
-        </div>
+
+          <section className={cx(s.section, styles.policyCard)}>
+            <SectionMark num="03">Policy &amp; system health</SectionMark>
+            <dl className={styles.policyGrid}>
+              <div>
+                <dt>Two-factor auth</dt>
+                <dd>{o.policy.mfaRequired ? 'Required for everyone' : 'Optional'}</dd>
+              </div>
+              <div>
+                <dt>Auto-lock after</dt>
+                <dd>{o.policy.idleLockMinutes} minutes</dd>
+              </div>
+              <div>
+                <dt>Trash retention</dt>
+                <dd>{o.policy.trashRetentionDays} days</dd>
+              </div>
+              <div>
+                <dt>Max share link expiry</dt>
+                <dd>{o.policy.linkMaxDays} days</dd>
+              </div>
+              <div>
+                <dt>System status</dt>
+                <dd className={styles.healthPills}>
+                  <span className={styles.healthDot} aria-hidden />
+                  API {o.health.api} · DB {o.health.database} · Storage {o.health.storage}
+                </dd>
+              </div>
+            </dl>
+          </section>
+        </>
       )}
 
       <section className={cx(s.section, styles.block)}>
@@ -450,8 +452,8 @@ export default function AdminPage() {
                 <span role="columnheader">Vault</span>
                 <span role="columnheader">Owner</span>
                 <span role="columnheader">Members</span>
-                <span role="columnheader">Encrypted files</span>
-                <span role="columnheader">Ciphertext</span>
+                <span role="columnheader">Files</span>
+                <span role="columnheader">Size</span>
                 <span role="columnheader">Created</span>
               </div>
               {allVaults.map((v) => (
@@ -494,7 +496,7 @@ export default function AdminPage() {
           <div className={styles.sectionTitleStack}>
             <SectionMark num="06">All accounts</SectionMark>
             <p className={styles.sectionDesc}>
-              Promote roles or suspend members — administrators never gain access to private keys or plaintext files.
+              Manage roles or suspend members. Admins can never view private files.
             </p>
           </div>
           <SearchBar
@@ -514,7 +516,7 @@ export default function AdminPage() {
               <span role="columnheader">Status</span>
               <span role="columnheader">Role</span>
               <span role="columnheader">Key</span>
-              <span role="columnheader">MFA</span>
+              <span role="columnheader">2FA</span>
               <span role="columnheader">Sessions</span>
               <span role="columnheader">Storage</span>
               <span role="columnheader">Last active</span>
@@ -543,19 +545,21 @@ export default function AdminPage() {
                   </span>
                   <span role="cell">{statusBadge(u.status)}</span>
                   <span role="cell">
-                    {u.systemRole === 'user'
-                      ? 'Member'
-                      : u.systemRole === 'admin'
-                        ? 'Admin'
-                        : 'Auditor'}
+                    {u.systemRole === 'admin' ? (
+                      <Tag tone="accent">Admin</Tag>
+                    ) : u.systemRole === 'auditor' ? (
+                      <Tag tone="neutral">Auditor</Tag>
+                    ) : (
+                      <Tag tone="neutral">Member</Tag>
+                    )}
                   </span>
                   <span role="cell" className={styles.mono}>
-                    {u.fingerprint ? `${u.fingerprint.slice(0, 9)}…` : 'no key yet'}
+                    {u.fingerprint ? `${u.fingerprint.slice(0, 9)}…` : 'not set'}
                   </span>
-                  <span role="cell" className={cx(styles.mono, u.mfa.length ? s.ok : s.warn)}>
+                  <span role="cell" className={cx(styles.cellNum, u.mfa.length ? s.ok : s.warn)}>
                     {u.mfa.length
-                      ? u.mfa.map((m) => (m === 'totp' ? 'TOTP' : 'FIDO2')).join(' + ')
-                      : 'not enrolled'}
+                      ? u.mfa.map((m) => (m === 'totp' ? 'App' : 'Key')).join(' + ')
+                      : 'Not set'}
                   </span>
                   <span role="cell" className={styles.cellNum}>
                     {liveCount} live · {totalCount} total

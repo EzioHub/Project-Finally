@@ -122,8 +122,7 @@ export default function FavoritesPage() {
             })}
           </ul>
           <p className={styles.note}>
-            Stars are kept with your account so they follow you to other devices. The server only
-            sees which file ids you starred, never their names.
+            Favorites sync with your account across devices while file names stay private.
           </p>
         </>
       )}

@@ -40,7 +40,7 @@ type Props = {
 
 const STAGE_TEXT: Record<UploadProgress['stage'], string> = {
   prepare: 'Asking for upload slots',
-  encrypt: 'Encrypting with AES-256-GCM',
+  encrypt: 'Encrypting file',
   wrap: 'Wrapping the data key',
   commit: 'Committing',
   done: 'Done',

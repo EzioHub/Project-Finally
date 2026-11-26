@@ -5,8 +5,8 @@ import styles from './StorageDonut.module.css'
 const COLORS = ['var(--chart-1)', 'var(--chart-2)', 'var(--chart-3)', 'var(--chart-4)', 'var(--chart-5)']
 
 /*
-  Donut + proportional breakdown of encrypted ciphertext storage across vaults.
-  All figures are ciphertext bytes (C3 metadata) — zero plaintext inspection.
+  Donut + proportional breakdown of storage across vaults.
+  All figures are encrypted sizes — zero plaintext inspection.
 */
 export function StorageDonut({
   vaults,
@@ -23,12 +23,12 @@ export function StorageDonut({
     sorted.reduce((sum, v) => sum + v.ciphertextBytes, 0),
   )
 
-  const R = 44
+  const R = 48
   const CIRC = 2 * Math.PI * R
   let offset = 0
   const slices = sorted.slice(0, 5).map((v, i) => {
     const frac = v.ciphertextBytes / total
-    const len = Math.max(frac > 0 ? 4 : 0, frac * CIRC)
+    const len = Math.max(frac > 0 ? 5 : 0, frac * CIRC)
     const slice = {
       id: v.id,
       name: v.name,
@@ -48,26 +48,26 @@ export function StorageDonut({
   return (
     <div className={styles.wrap}>
       <div className={styles.ringBox}>
-        <svg viewBox="0 0 112 112" className={styles.ring} role="img" aria-label={`Ciphertext storage: ${formatBytes(usedBytes)} of ${formatBytes(quotaBytes)}`}>
-          <circle cx="56" cy="56" r={R} className={styles.track} />
+        <svg viewBox="0 0 124 124" className={styles.ring} role="img" aria-label={`Storage used: ${formatBytes(usedBytes)} of ${formatBytes(quotaBytes)}`}>
+          <circle cx="62" cy="62" r={R} className={styles.track} />
           {slices.map((s) => (
             <circle
               key={s.id}
-              cx="56"
-              cy="56"
+              cx="62"
+              cy="62"
               r={R}
               fill="none"
               stroke={s.color}
-              strokeWidth="10"
+              strokeWidth="12"
               strokeDasharray={s.dash}
               strokeDashoffset={s.offset}
-              transform="rotate(-90 56 56)"
+              transform="rotate(-90 62 62)"
             />
           ))}
         </svg>
         <div className={styles.center}>
           <strong>{formatBytes(usedBytes)}</strong>
-          <span>{quotaPct}% quota</span>
+          <span>{quotaPct}% used</span>
         </div>
       </div>
 
@@ -88,7 +88,7 @@ export function StorageDonut({
             </div>
           </li>
         ))}
-        {slices.length === 0 && <li className={styles.empty}>No ciphertext stored yet.</li>}
+        {slices.length === 0 && <li className={styles.empty}>No files stored yet.</li>}
       </ul>
     </div>
   )

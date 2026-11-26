@@ -85,8 +85,8 @@ export default function ForgotPasswordPage() {
             meta="Full recovery · files stay readable"
             tag={{ label: 'Works', tone: 'accent' }}
           >
-            The twelve words from your key ceremony rebuild the private key, then a new password
-            re-wraps it.
+            The twelve recovery words you saved at sign-up restore access to all your files with a
+            new password.
           </OptionCard>
           <OptionCard
             name="mode"
@@ -95,11 +95,11 @@ export default function ForgotPasswordPage() {
             onChange={(v) => setMode(v as RecoveryMode)}
             icon="lock"
             title="I only remember my email"
-            meta="Account recovery only · existing files stay encrypted"
+            meta="Account recovery only · existing files stay locked"
             tag={{ label: 'Partial', tone: 'warn' }}
           >
-            We can return the account to you. We cannot return the files — nobody here can unwrap
-            that key.
+            We can restore your account, but not your existing encrypted files — nobody can open
+            them without your password or recovery words.
           </OptionCard>
         </div>
 
@@ -109,12 +109,12 @@ export default function ForgotPasswordPage() {
           autoComplete="email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-          hint="A signed recovery link is valid for 15 minutes and single use."
+          hint="Your recovery link is valid for 15 minutes and can be used once."
         />
 
         <Callout tone="warn">
-          A password reset is not a data reset. Without your recovery kit the ciphertext stays
-          ciphertext — that is the guarantee working, not a bug.
+          Without your recovery words, previously encrypted files stay locked permanently. This is
+          how end-to-end encryption keeps your data private.
         </Callout>
         {error && <Callout tone="danger">{error}</Callout>}
       </form>

@@ -1,29 +1,52 @@
 .card {
+  --card-tone: var(--chart-1);
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 10px;
   min-width: 0;
-  padding: 18px 20px 0;
-  background: var(--surface);
-  border: 1px solid var(--rule);
+  padding: 20px 20px 0;
+  background:
+    radial-gradient(
+      140% 90% at 0% 0%,
+      color-mix(in srgb, var(--card-tone) 13%, transparent),
+      transparent 68%
+    ),
+    var(--surface);
+  border: 1px solid color-mix(in srgb, var(--card-tone) 24%, var(--rule));
   border-radius: var(--radius-card);
-  box-shadow: var(--surface-shadow);
+  box-shadow: var(--bevel-top), var(--surface-shadow);
   overflow: hidden;
   transition:
     transform var(--dur-panel) var(--spring),
-    border-color var(--dur-small) var(--ease);
+    border-color var(--dur-small) var(--ease),
+    box-shadow var(--dur-small) var(--ease);
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  background: linear-gradient(
+    90deg,
+    var(--card-tone),
+    color-mix(in srgb, var(--card-tone) 35%, transparent)
+  );
 }
 
 .card:hover {
-  transform: translateY(-2px);
-  border-color: var(--brass-line);
+  transform: translateY(-3px);
+  border-color: color-mix(in srgb, var(--card-tone) 55%, var(--rule));
+  box-shadow:
+    0 18px 34px -20px color-mix(in srgb, var(--card-tone) 45%, rgba(0, 0, 0, 0.4)),
+    var(--bevel-top);
 }
 
 .head {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
   color: var(--muted);
 }
 
@@ -31,19 +54,19 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 24px;
-  height: 24px;
-  border-radius: 6px;
-  background: var(--raised);
-  border: 1px solid var(--rule-soft);
-  color: var(--muted);
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--card-tone) 16%, transparent);
+  border: 1px solid color-mix(in srgb, var(--card-tone) 30%, transparent);
+  color: var(--card-tone);
   flex: none;
 }
 
 .label {
   font: var(--type-body-sm);
-  font-size: 0.84375rem;
-  font-weight: 500;
+  font-size: 0.9rem;
+  font-weight: 600;
   color: var(--muted);
   white-space: nowrap;
   overflow: hidden;
@@ -52,10 +75,10 @@
 
 .value {
   font-family: var(--font-sans);
-  font-size: 1.95rem;
-  font-weight: 600;
-  line-height: 1.1;
-  letter-spacing: -0.028em;
+  font-size: 2.15rem;
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
   font-variant-numeric: tabular-nums;
   color: var(--text);
 }
@@ -63,13 +86,15 @@
 .sub {
   display: flex;
   align-items: center;
-  gap: 5px;
+  justify-content: space-between;
+  gap: 6px;
   font: var(--type-micro);
   font-size: 0.84375rem;
   font-weight: 500;
   font-variant-numeric: tabular-nums;
   line-height: 1.35;
   min-height: 1.25rem;
+  color: var(--muted);
 }
 
 .subText {
@@ -80,55 +105,78 @@
 
 .trend {
   flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--card-tone) 15%, transparent);
+  color: var(--card-tone);
+  font-size: 0.78rem;
   font-weight: 700;
 }
 
 .spark {
   display: block;
   width: calc(100% + 40px);
-  height: 34px;
+  height: 40px;
   margin: 4px -20px 0;
+  color: var(--card-tone);
 }
 
-/* semantic sparkline & trend tones */
-.accent .sub,
-.accent .spark {
-  color: var(--accent);
+/* semantic & vibrant palette tones */
+.brand {
+  --card-tone: var(--chart-1);
 }
 
-.brass .sub,
-.brass .spark {
-  color: var(--chart-2);
+.accent {
+  --card-tone: var(--accent);
 }
 
-.warn .sub,
-.warn .spark,
+.violet {
+  --card-tone: var(--chart-3);
+}
+
+.sky {
+  --card-tone: var(--chart-5);
+}
+
+.brass {
+  --card-tone: var(--chart-2);
+}
+
+.warn {
+  --card-tone: var(--warn);
+}
+
 .warn .value {
   color: var(--warn);
 }
 
-.danger .sub,
-.danger .spark,
+.danger {
+  --card-tone: var(--danger);
+}
+
 .danger .value {
   color: var(--danger);
 }
 
-.neutral .sub,
-.neutral .spark {
-  color: var(--faint);
+.neutral {
+  --card-tone: var(--faint);
 }
 
 @media (max-width: 639px) {
   .card {
-    padding: 14px 14px 0;
+    padding: 16px 16px 0;
   }
 
   .value {
-    font-size: 1.95rem;
+    font-size: 1.9rem;
   }
 
   .spark {
-    width: calc(100% + 28px);
-    margin: 4px -14px 0;
+    width: calc(100% + 32px);
+    margin: 4px -16px 0;
   }
 }

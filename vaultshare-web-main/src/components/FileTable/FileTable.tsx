@@ -5,7 +5,7 @@ import { Icon } from '../Icon/Icon'
 import { cx } from '@/utils/cx'
 import styles from './FileTable.module.css'
 
-const DEFAULT_COLUMNS = ['File', 'Encrypted', 'Version', 'Access', 'Last activity']
+const DEFAULT_COLUMNS = ['File', 'Security', 'Version', 'Access', 'Last activity']
 
 export function FileTable({
   children,
@@ -73,7 +73,7 @@ export function FileRow({
   name,
   mimeType,
   meta,
-  cipher = 'AES-256-GCM',
+  cipher = 'Encrypted',
   version,
   people,
   when,

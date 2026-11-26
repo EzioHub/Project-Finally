@@ -36,7 +36,7 @@ export function DropZone({ onFiles, multiple = true, compact }: Props) {
         {over ? 'Drop to encrypt' : compact ? 'Add more files' : 'Drag files here or choose them'}
       </button>
       {!compact && (
-        <span className={styles.hint}>AES-256-GCM applied locally · max 5 GB per file</span>
+        <span className={styles.hint}>Encrypted in your browser before upload · max 5 GB per file</span>
       )}
       <input
         ref={inputRef}

@@ -3,14 +3,22 @@ import { Icon, type IconName } from '@/components'
 import { cx } from '@/utils/cx'
 import styles from './KpiSparkCard.module.css'
 
-export type SparkTone = 'accent' | 'brass' | 'warn' | 'danger' | 'neutral'
+export type SparkTone =
+  | 'brand'
+  | 'accent'
+  | 'violet'
+  | 'sky'
+  | 'brass'
+  | 'warn'
+  | 'danger'
+  | 'neutral'
 
 /*
   Converts a numeric series into a smooth monotone-like cubic SVG curve
   anchored cleanly to the bottom of the sparkline viewport.
 */
 function buildSparkPaths(values: number[], width: number, height: number) {
-  const padTop = 6
+  const padTop = 7
   const padBottom = 3
   const usableH = height - padTop - padBottom
   const count = Math.max(2, values.length)
@@ -22,7 +30,7 @@ function buildSparkPaths(values: number[], width: number, height: number) {
   const pts = arr.map((v, i) => {
     const x = (i / (count - 1)) * width
     const y = flat
-      ? height - padBottom - (max > 0 ? usableH * 0.25 : 0)
+      ? height - padBottom - (max > 0 ? usableH * 0.28 : 0)
       : height - padBottom - ((v - min) / (max - min)) * usableH
     return [x, y] as const
   })
@@ -45,7 +53,7 @@ export function KpiSparkCard({
   value,
   sub,
   series,
-  tone = 'accent',
+  tone = 'brand',
   trend = 'steady',
 }: {
   icon: IconName
@@ -58,15 +66,14 @@ export function KpiSparkCard({
 }) {
   const gradId = useId()
   const W = 240
-  const H = 36
+  const H = 40
   const { line, area, flat } = buildSparkPaths(series, W, H)
-  const strokeTone: SparkTone = flat && tone === 'accent' ? 'neutral' : tone
 
   return (
-    <article className={cx(styles.card, styles[strokeTone])}>
+    <article className={cx(styles.card, styles[tone])}>
       <div className={styles.head}>
         <span className={styles.icon}>
-          <Icon name={icon} size={14} />
+          <Icon name={icon} size={16} />
         </span>
         <span className={styles.label}>{label}</span>
       </div>
@@ -76,7 +83,7 @@ export function KpiSparkCard({
       <p className={styles.sub}>
         <span className={styles.subText}>{sub}</span>
         <span className={styles.trend} aria-hidden>
-          {trend === 'up' ? '↗' : trend === 'alert' ? '!' : '—'}
+          {trend === 'up' ? '↗' : trend === 'alert' ? '!' : '•'}
         </span>
       </p>
 
@@ -88,12 +95,19 @@ export function KpiSparkCard({
       >
         <defs>
           <linearGradient id={gradId} x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="currentColor" stopOpacity="0.26" />
-            <stop offset="100%" stopColor="currentColor" stopOpacity="0" />
+            <stop offset="0%" stopColor="currentColor" stopOpacity="0.34" />
+            <stop offset="100%" stopColor="currentColor" stopOpacity="0.01" />
           </linearGradient>
         </defs>
         {!flat && <path d={area} fill={`url(#${gradId})`} />}
-        <path d={line} fill="none" stroke="currentColor" strokeWidth="1.75" vectorEffect="non-scaling-stroke" />
+        <path
+          d={line}
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2.2"
+          strokeLinecap="round"
+          vectorEffect="non-scaling-stroke"
+        />
       </svg>
     </article>
   )

@@ -96,11 +96,13 @@ export function MockInbox({
               Use code {mail.code}
             </button>
           )}
-          {mail.link && mail.link.startsWith('/') && !mail.link.startsWith('//') && (
-            <a className={styles.action} href={mail.link}>
-              Open the link
-            </a>
-          )}
+          {mail.link &&
+            ((mail.link.startsWith('/') && !mail.link.startsWith('//')) ||
+              mail.link.startsWith(`${window.location.origin}/`)) && (
+              <a className={styles.action} href={mail.link}>
+                Open the link
+              </a>
+            )}
         </>
       )}
     </div>

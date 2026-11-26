@@ -143,7 +143,7 @@ export default function TwoFactorPage() {
         <>
           <h1 className={s.title}>Enter your 6-digit code</h1>
           <p className={s.lead}>
-            Password accepted. One more factor before your private key is unwrapped.
+            Password accepted. Enter your verification code to sign in.
           </p>
           <div className={styles.code}>
             <CodeInput

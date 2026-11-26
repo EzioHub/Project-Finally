@@ -32,16 +32,16 @@ function downloadSteps(p: DownloadProgress | null, outcome: Outcome): Step[] {
   const at = p ? ORDER.indexOf(p.stage) : 0
   const state = (i: number): Step['state'] => (at > i ? 'done' : at === i ? 'active' : 'todo')
   const steps: Step[] = [
-    { label: 'Fetch wrapped key blob', detail: 'GET /files/…/download', state: state(0) },
-    { label: 'Unwrap with your private key', detail: 'RSA-4096-OAEP · in tab', state: state(1) },
+    { label: 'Preparing download', detail: 'Fetching file', state: state(0) },
+    { label: 'Unlocking file', detail: 'In your browser', state: state(1) },
     {
-      label: 'Stream and decrypt chunks',
-      detail: `AES-256-GCM · ${p?.chunk ?? 0} of ${p?.chunkCount || '…'}`,
+      label: 'Decrypting file',
+      detail: `${p?.chunk ?? 0} of ${p?.chunkCount || '…'} parts`,
       state: state(2),
     },
     {
-      label: 'Verify authentication tag',
-      detail: 'reject on mismatch',
+      label: 'Verifying integrity',
+      detail: 'Checking file authenticity',
       state: at >= 3 ? 'done' : at === 2 ? 'active' : 'todo',
     },
   ]

@@ -1,15 +1,15 @@
 import { useQuery } from '@tanstack/react-query'
 import type { VersionDto } from '@/api/types'
 import { fromBase64, toHex } from '@/crypto'
-import { formatBytes, shortHash } from '@/utils/format'
+import { formatBytes } from '@/utils/format'
 import { decryptVersion } from './download'
 
 // the commit-time digest is over ciphertext, so it's fine to show it anywhere
 export const digestHex = (b64: string) => toHex(fromBase64(b64))
 
-// "sha256 a1f7…8c · 4.2 MB", the second line of a file row
+// clean human-readable file size on the second line of a file row
 export function cipherMeta(v: Pick<VersionDto, 'digest' | 'sizeBytes'>) {
-  return `sha256 ${shortHash(digestHex(v.digest))} · ${formatBytes(v.sizeBytes)}`
+  return formatBytes(v.sizeBytes)
 }
 
 /*
