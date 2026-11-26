@@ -253,11 +253,15 @@ public static class HostBootstrap
             if (app.Configuration.GetValue<bool>("Identity:PromoteFirstVerifiedUserToAdmin") ||
                 app.Configuration.GetValue<bool>("Bootstrap:AutoProvision"))
             {
-                var adminUser = await db.Set<UserEntity>().FirstOrDefaultAsync(x =>
-                    (!string.IsNullOrEmpty(initialAdmin) && x.Email == initialAdmin) ||
-                    x.Email == "admin@vaultshare.runasp.net");
-                if (adminUser is { EmailVerified: true } && adminUser.SystemRole != "admin")
-                    adminUser.SystemRole = "admin";
+                var adminUsers = await db.Set<UserEntity>()
+                    .Where(x => (!string.IsNullOrEmpty(initialAdmin) && x.Email == initialAdmin) ||
+                                x.Email == "admin@vaultshare.runasp.net")
+                    .ToListAsync();
+                foreach (var adminUser in adminUsers)
+                {
+                    if (adminUser is { EmailVerified: true } && adminUser.SystemRole != "admin")
+                        adminUser.SystemRole = "admin";
+                }
             }
         });
     }
