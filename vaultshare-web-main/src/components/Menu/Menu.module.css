@@ -20,10 +20,9 @@
 }
 
 .menu {
-  position: absolute;
-  top: calc(100% + 4px);
-  z-index: 30;
-  min-width: 190px;
+  position: fixed;
+  z-index: 200;
+  min-width: 196px;
   padding: 6px;
   background: var(--raised);
   border: 1px solid var(--rule);

@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
+import { createPortal } from 'react-dom'
 import { Icon } from '../Icon/Icon'
 import { cx } from '@/utils/cx'
 import styles from './Menu.module.css'
@@ -27,20 +28,42 @@ const dotsTrigger = (label: string) => (props: TriggerProps) => (
   </button>
 )
 
-// the row "⋮" menu. arrow keys move, Esc closes and gives focus back
+// the row "⋮" menu, portaled to body so tables with overflow never clip it
 export function Menu({ label, items, trigger, align = 'right' }: Props) {
   const [open, setOpen] = useState(false)
+  const [pos, setPos] = useState<CSSProperties | null>(null)
   const wrapRef = useRef<HTMLDivElement>(null)
   const listRef = useRef<HTMLUListElement>(null)
+
+  useLayoutEffect(() => {
+    if (!open || !wrapRef.current) return
+    const rect = wrapRef.current.getBoundingClientRect()
+    const menuH = listRef.current?.offsetHeight ?? items.length * 36 + 16
+    const menuW = Math.max(listRef.current?.offsetWidth ?? 196, 196)
+    const spaceBelow = window.innerHeight - rect.bottom
+    const openUp = spaceBelow < menuH + 12 && rect.top > menuH + 12
+    const top = openUp ? Math.max(8, rect.top - menuH - 4) : Math.min(window.innerHeight - menuH - 8, rect.bottom + 4)
+    const rawLeft = align === 'right' ? rect.right - menuW : rect.left
+    const left = Math.max(8, Math.min(window.innerWidth - menuW - 8, rawLeft))
+    setPos({ position: 'fixed', top, left })
+  }, [open, align, items.length])
 
   useEffect(() => {
     if (!open) return
     listRef.current?.querySelector<HTMLButtonElement>('button:not(:disabled)')?.focus()
     const onDown = (e: MouseEvent) => {
-      if (!wrapRef.current?.contains(e.target as Node)) setOpen(false)
+      const target = e.target as Node
+      if (!wrapRef.current?.contains(target) && !listRef.current?.contains(target)) setOpen(false)
     }
+    const onScrollOrResize = () => setOpen(false)
     document.addEventListener('mousedown', onDown)
-    return () => document.removeEventListener('mousedown', onDown)
+    window.addEventListener('scroll', onScrollOrResize, true)
+    window.addEventListener('resize', onScrollOrResize)
+    return () => {
+      document.removeEventListener('mousedown', onDown)
+      window.removeEventListener('scroll', onScrollOrResize, true)
+      window.removeEventListener('resize', onScrollOrResize)
+    }
   }, [open])
 
   function onKeyDown(e: React.KeyboardEvent) {
@@ -67,27 +90,36 @@ export function Menu({ label, items, trigger, align = 'right' }: Props) {
         'aria-expanded': open,
         'aria-haspopup': 'menu',
       })}
-      {open && (
-        <ul ref={listRef} role="menu" aria-label={label} className={cx(styles.menu, styles[align])}>
-          {items.map((item) => (
-            <li key={item.label} role="none">
-              <button
-                type="button"
-                role="menuitem"
-                disabled={item.disabled}
-                title={item.hint}
-                className={cx(item.danger && styles.danger)}
-                onClick={() => {
-                  setOpen(false)
-                  item.onSelect()
-                }}
-              >
-                {item.label}
-              </button>
-            </li>
-          ))}
-        </ul>
-      )}
+      {open &&
+        createPortal(
+          <ul
+            ref={listRef}
+            role="menu"
+            aria-label={label}
+            className={cx(styles.menu)}
+            style={pos ?? { position: 'fixed', visibility: 'hidden' }}
+            onKeyDown={onKeyDown}
+          >
+            {items.map((item) => (
+              <li key={item.label} role="none">
+                <button
+                  type="button"
+                  role="menuitem"
+                  disabled={item.disabled}
+                  title={item.hint}
+                  className={cx(item.danger && styles.danger)}
+                  onClick={() => {
+                    setOpen(false)
+                    item.onSelect()
+                  }}
+                >
+                  {item.label}
+                </button>
+              </li>
+            ))}
+          </ul>,
+          document.body,
+        )}
     </div>
   )
 }

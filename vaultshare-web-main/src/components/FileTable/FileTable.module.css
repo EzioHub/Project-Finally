@@ -6,7 +6,7 @@
   border: 1px solid var(--rule);
   border-radius: var(--radius-panel);
   box-shadow: var(--bevel-top), var(--surface-shadow);
-  overflow: hidden;
+  overflow: visible;
 }
 
 .selectable {
